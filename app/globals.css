@@ -4,28 +4,28 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --radius: 0.625rem;
+  --radius: 0rem;
   /* Dark theme as default */
-  --background: #080808;
-  --foreground: #f2efe9;
-  --card: #111111;
+  --background: #0a0a0a;
+  --foreground: #f4f4f3;
+  --card: #0f0f0f;
   --card-foreground: #ededed;
   --popover: #141414;
   --popover-foreground: #ededed;
-  --primary: #ff6b35;
+  --primary: #ff4f00;
   --primary-foreground: #ffffff;
   --secondary: #1a1a1a;
   --secondary-foreground: #ededed;
   --muted: #1a1a1a;
-  --muted-foreground: #9a948c;
-  --accent: #ff6b35;
+  --muted-foreground: #8c8c8c;
+  --accent: #ff4f00;
   --accent-foreground: #ffffff;
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
-  --border: #232323;
+  --border: #262626;
   --input: #2a2a2a;
-  --ring: #ff6b35;
-  --chart-1: #ff6b35;
+  --ring: #ff4f00;
+  --chart-1: #ff4f00;
   --chart-2: #22c55e;
   --chart-3: #3b82f6;
   --chart-4: #a855f7;
@@ -104,59 +104,58 @@ body {
   }
 }
 
-/* ---------- LBM design layer ---------- */
+/* ---------- LBM design layer ----------
+   Swiss principles on a black field: one accent (International Orange #FF4F00),
+   condensed sans display, hairline rules, a visible 12-column grid, no radius,
+   no shadows, no grain. Numerals are used as composition. */
 
 html {
   scroll-behavior: smooth;
 }
 
 .font-display {
-  font-family: var(--font-anton), Impact, "Arial Narrow", sans-serif;
+  font-family: var(--font-anton), "Helvetica Neue", Arial, sans-serif;
   font-weight: 400;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   text-transform: uppercase;
-  line-height: 0.92;
+  line-height: 0.9;
 }
 
-/* Film-grain overlay for a raw, gym-photo feel */
-.grain::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.07;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+.tabular {
+  font-variant-numeric: tabular-nums;
 }
 
-/* Faint grid lines used behind sections */
-.bg-grid {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 64px 64px;
-}
-
+/* Outline numerals used as folio markers */
 .text-outline {
   color: transparent;
-  -webkit-text-stroke: 1.5px rgba(242, 239, 233, 0.35);
+  -webkit-text-stroke: 1px rgba(244, 244, 243, 0.28);
+}
+.text-outline-accent {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--primary);
 }
 
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
+/* Section folio label: "01 — Membership" */
+.folio {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
   font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
+  font-weight: 500;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.folio > b {
+  font-weight: 600;
   color: var(--primary);
 }
-.eyebrow::before {
-  content: "";
-  width: 1.75rem;
-  height: 2px;
-  background: currentColor;
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { prisma } from '@/lib/prisma';
+import { getSortedEbooks } from '@/lib/ebooks';
 import EbookCard from '@/components/EbookCard';
 import BundleCard from '@/components/BundleCard';
 import PageHero from '@/components/PageHero';
@@ -9,20 +9,13 @@ export const metadata: Metadata = {
   title: 'E-book Programs | Little Beast M Training',
 };
 
-const ebookOrder = ['the-lbm-blueprint', 'elite-weighted-dips', 'handstand-press-program', 'lbm-nutrition'];
-
 export default async function ProgramsPage() {
-  const ebooks = await prisma.ebook.findMany();
-  const sorted = ebooks.sort((a, b) => {
-    const ai = ebookOrder.indexOf(a.slug);
-    const bi = ebookOrder.indexOf(b.slug);
-    return (ai === -1 ? 999 : ai) - (bi === -1 ? 999 : bi);
-  });
+  const sorted = await getSortedEbooks();
 
   return (
     <>
       <PageHero
-        eyebrow="E-book programs"
+        index="E-books" eyebrow="Standalone programs"
         title={
           <>
             Real programs. <span className="text-primary">Real results.</span>
@@ -53,9 +46,9 @@ export default async function ProgramsPage() {
           </>
         )}
 
-        <div className="mt-20 flex flex-col items-start justify-between gap-6 rounded-[2rem] border border-white/10 bg-white/[0.03] p-8 md:flex-row md:items-center md:p-10">
+        <div className="mt-20 flex flex-col items-start justify-between gap-6 border border-white/15 p-6 md:flex-row md:items-center md:p-10">
           <div>
-            <h2 className="font-display text-4xl">Want every program?</h2>
+            <h2 className="font-display text-5xl">Want every program?</h2>
             <p className="mt-2 max-w-xl text-muted-foreground">
               The Skool membership includes 18 courses and programs, weekly updates and the community.
             </p>

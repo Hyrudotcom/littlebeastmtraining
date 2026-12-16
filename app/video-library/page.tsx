@@ -46,7 +46,7 @@ export default function VideoLibraryPage() {
   return (
     <>
       <PageHero
-        eyebrow="Free video library"
+        index="Videos" eyebrow="Free video library"
         title={
           <>
             Watch. Learn. <span className="text-primary">Train.</span>
@@ -55,23 +55,24 @@ export default function VideoLibraryPage() {
         intro="Years of LittleBeastM training in calisthenics, weighted work and skills, sorted by topic. For every level."
       />
       <section className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24">
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
+        <div className="grid grid-cols-1 border-l border-t border-white/15 md:grid-cols-2 lg:grid-cols-3">
           {categories.map((category, i) => (
             <Link
               key={category.slug}
               href={`/video-library/${category.slug}`}
-              className="group relative flex min-h-[18rem] flex-col justify-end overflow-hidden rounded-3xl border border-white/10 bg-[#0c0c0c] p-8 transition-colors hover:border-primary/60"
+              className="group relative flex min-h-[20rem] flex-col justify-end overflow-hidden border-b border-r border-white/15 p-6 md:p-8"
             >
               <div
                 className="absolute inset-0 bg-cover bg-center opacity-25 grayscale transition-all duration-500 group-hover:scale-105 group-hover:opacity-40 group-hover:grayscale-0"
                 style={{ backgroundImage: `url(${category.image})` }}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-transparent" />
-              <span className="font-display absolute right-6 top-4 text-7xl text-white/10">
+              <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-background/20" />
+              <span className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-primary transition-transform duration-300 group-hover:scale-x-100" />
+              <span className="font-display tabular absolute left-6 top-6 text-6xl text-outline md:left-8">
                 {String(i + 1).padStart(2, '0')}
               </span>
               <div className="relative">
-                <span className="inline-flex size-12 items-center justify-center rounded-full bg-primary text-black transition-transform duration-300 group-hover:scale-110">
+                <span className="inline-flex size-12 items-center justify-center bg-primary text-black">
                   <Play className="ml-0.5 size-5 fill-current" />
                 </span>
                 <h2 className="font-display mt-5 text-4xl">{category.title}</h2>
@@ -81,9 +82,9 @@ export default function VideoLibraryPage() {
           ))}
         </div>
 
-        <div className="mt-16 flex flex-col items-start justify-between gap-6 rounded-[2rem] border border-white/10 bg-white/[0.03] p-8 md:flex-row md:items-center md:p-10">
+        <div className="mt-16 flex flex-col items-start justify-between gap-6 border border-white/15 p-6 md:flex-row md:items-center md:p-10">
           <div>
-            <h2 className="font-display text-4xl">Want full programs, not just clips?</h2>
+            <h2 className="font-display text-5xl">Want full programs, not just clips?</h2>
             <p className="mt-2 max-w-xl text-muted-foreground">
               Members get structured, step-by-step courses with every exercise on video. Or follow along on{' '}
               <a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">

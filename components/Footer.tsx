@@ -35,11 +35,10 @@ const columns = [
 
 export default function Footer() {
   const pathname = usePathname();
-  if (pathname?.startsWith('/admin') || pathname?.startsWith('/design/')) return null;
+  if (pathname?.startsWith('/admin')) return null;
 
   return (
-    <footer className="relative mt-auto overflow-hidden border-t border-white/10 bg-[#050505]">
-      <div className="pointer-events-none absolute -bottom-40 left-1/2 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-primary/10 blur-3xl" />
+    <footer className="relative mt-auto border-t border-white/15 bg-background">
       <div className="relative mx-auto max-w-7xl px-5 py-16 md:px-8">
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
@@ -72,7 +71,7 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="mt-16 flex flex-col-reverse items-start justify-between gap-6 border-t border-white/10 pt-8 md:flex-row md:items-center">
+        <div className="mt-16 flex flex-col-reverse items-start justify-between gap-6 border-t border-white/15 pt-8 md:flex-row md:items-center">
           <p className="text-sm text-muted-foreground">
             &copy; {new Date().getFullYear()} Little Beast M Training. All rights reserved.
           </p>
@@ -84,7 +83,7 @@ export default function Footer() {
                 target={href.startsWith('mailto') ? undefined : '_blank'}
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="inline-flex size-11 items-center justify-center rounded-full border border-white/10 text-foreground/70 transition-all hover:border-primary hover:bg-primary hover:text-primary-foreground"
+                className="inline-flex size-11 items-center justify-center border border-white/15 text-foreground/70 transition-colors hover:border-primary hover:bg-primary hover:text-black"
               >
                 <Icon className="size-5" />
               </a>

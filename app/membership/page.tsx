@@ -5,6 +5,7 @@ import PageHero from '@/components/PageHero';
 import JoinButton from '@/components/JoinButton';
 import CourseGrid from '@/components/CourseGrid';
 import MembershipPerks from '@/components/MembershipPerks';
+import SectionHead from '@/components/SectionHead';
 import { skoolCourses } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 const steps = [
-  { n: '01', title: 'Join on Skool', body: 'Tap join and create your Skool account. Takes a minute.' },
+  { n: '01', title: 'Join on Skool', body: 'Open the community on Skool and create your account.' },
   { n: '02', title: 'Pick your program', body: 'Start with muscle-ups, mobility, hanging or hybrid. The classroom shows you where to begin.' },
   { n: '03', title: 'Train & check in', body: 'Post your progress, ask questions and get feedback from LBM and the crew.' },
 ];
@@ -23,7 +24,7 @@ export default function MembershipPage() {
   return (
     <>
       <PageHero
-        eyebrow="The LBM community on Skool"
+        index="Membership" eyebrow="The LBM community on Skool"
         title={
           <>
             Train with <span className="text-primary">LittleBeastM.</span>
@@ -33,7 +34,7 @@ export default function MembershipPage() {
       >
         <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
           <JoinButton size="lg" />
-          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-foreground/70">
+          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm uppercase tracking-[0.12em] text-foreground/70">
             {['Every program in one place', 'New content every week', 'Direct access to LBM'].map((t) => (
               <li key={t} className="flex items-center gap-2">
                 <Check className="size-4 text-primary" /> {t}
@@ -47,23 +48,30 @@ export default function MembershipPage() {
         <MembershipPerks />
 
         <div className="mt-24">
-          <span className="eyebrow">The classroom</span>
-          <h2 className="font-display mt-5 text-5xl md:text-7xl">
-            {skoolCourses.length} courses <span className="text-outline">and counting</span>
-          </h2>
-          <p className="mt-4 max-w-2xl text-muted-foreground">
-            Programs that are live today, plus everything that is being built. Members get each new course the
-            moment it drops.
-          </p>
-          <div className="mt-10">
+          <SectionHead
+            index="01"
+            label="The classroom"
+            title={
+              <>
+                {skoolCourses.length} courses
+                <br />
+                <span className="text-outline">and counting</span>
+              </>
+            }
+            aside="Programs that are open today, plus everything being built. Members get each new course as soon as it is published."
+          />
+          <div className="mt-12">
             <CourseGrid />
           </div>
         </div>
 
-        <div className="mt-24 grid gap-6 md:grid-cols-3">
+        <div className="mt-24">
+          <SectionHead index="02" label="How it works" title="Three steps" />
+        </div>
+        <div className="mt-12 grid border-l border-t border-white/15 md:grid-cols-3">
           {steps.map((s) => (
-            <div key={s.n} className="rounded-3xl border border-white/10 p-8">
-              <span className="font-display text-6xl text-primary">{s.n}</span>
+            <div key={s.n} className="border-b border-r border-white/15 p-6 md:p-8">
+              <span className="font-display tabular text-8xl text-outline-accent">{s.n}</span>
               <h3 className="mt-6 text-xl font-semibold">{s.title}</h3>
               <p className="mt-2 text-muted-foreground">{s.body}</p>
             </div>
@@ -71,11 +79,10 @@ export default function MembershipPage() {
         </div>
       </section>
 
-      <section className="grain relative overflow-hidden border-t border-white/10">
+      <section className="relative border-t border-white/15">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 md:grid-cols-[1fr_1.1fr] md:px-8 md:py-28">
-          <div className="relative aspect-square overflow-hidden rounded-[2rem] border border-white/10">
-            <Image src="/images/lbm-hero.jpg" alt="LittleBeastM" fill sizes="(max-width: 768px) 100vw, 45vw" className="object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+          <div className="relative aspect-square overflow-hidden border border-white/15">
+            <Image src="/images/lbm-hero.jpg" alt="LittleBeastM" fill sizes="(max-width: 768px) 100vw, 45vw" className="object-cover grayscale" />
           </div>
           <div>
             <blockquote className="font-display text-4xl md:text-6xl">

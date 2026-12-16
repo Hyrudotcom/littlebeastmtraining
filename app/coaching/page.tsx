@@ -87,7 +87,7 @@ export default function CoachingPage() {
   return (
     <>
       <PageHero
-        eyebrow="1-on-1 online coaching"
+        index="Coaching" eyebrow="1-on-1 online coaching"
         title={
           <>
             Coached by <span className="text-primary">LBM.</span>
@@ -97,21 +97,21 @@ export default function CoachingPage() {
       />
 
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:px-8 md:py-24 lg:grid-cols-[1.5fr_1fr]">
-        <div className="space-y-px overflow-hidden rounded-3xl border border-white/10 bg-white/10">
+        <div className="border-l border-t border-white/15">
           {sections.map((s, i) => (
-            <div key={s.title} className="grid gap-4 bg-[#0c0c0c] p-8 md:grid-cols-[8rem_1fr] md:p-10">
-              <span className="font-display text-5xl text-primary/80">{String(i + 1).padStart(2, '0')}</span>
+            <div key={s.title} className="grid gap-4 border-b border-r border-white/15 p-6 md:grid-cols-[8rem_1fr] md:p-10">
+              <span className="font-display tabular text-6xl text-outline-accent">{String(i + 1).padStart(2, '0')}</span>
               <div>
                 <h2 className="text-2xl font-semibold">{s.title}</h2>
                 <div className="mt-4 space-y-4 leading-relaxed text-muted-foreground">{s.body}</div>
               </div>
             </div>
           ))}
-          <div className="bg-[#0c0c0c] p-8 md:p-10">
+          <div className="border-b border-r border-white/15 p-6 md:p-10">
             <h2 className="text-2xl font-semibold">Goals I work with</h2>
             <div className="mt-5 flex flex-wrap gap-2">
               {goals.map((g) => (
-                <span key={g} className="rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">
+                <span key={g} className="border-l-2 border-primary py-1 pl-3 pr-4 text-sm font-medium uppercase tracking-[0.1em] text-foreground/85">
                   {g}
                 </span>
               ))}
@@ -123,25 +123,25 @@ export default function CoachingPage() {
         </div>
 
         <aside className="lg:sticky lg:top-28 lg:self-start">
-          <div className="grain relative overflow-hidden rounded-[2rem] border border-primary/40 bg-gradient-to-b from-primary/25 via-[#120904] to-[#0c0c0c] p-8 md:p-10">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-foreground/60">Investment</p>
-            <p className="font-display mt-4 text-8xl text-primary">€450</p>
+          <div className="border border-primary p-6 md:p-10">
+            <p className="folio"><b>Price</b> 3 phases</p>
+            <p className="font-display tabular mt-6 text-9xl text-primary">€450</p>
             <p className="mt-2 text-foreground">3 phases of coaching, programming &amp; support</p>
             <p className="mt-1 text-sm text-muted-foreground">(each phase can run slightly longer than 4 weeks)</p>
-            <div className="mt-6 border-t border-white/10 pt-6 text-muted-foreground">
+            <div className="mt-6 border-t border-white/15 pt-6 text-muted-foreground">
               Or pay per phase: <span className="font-semibold text-foreground">€150</span>
             </div>
             <a
               href={`mailto:${CONTACT_EMAIL}?subject=Online Coaching Inquiry`}
-              className="mt-8 inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-primary text-sm font-semibold uppercase tracking-[0.12em] text-primary-foreground transition-colors hover:bg-[#ff7d4d]"
+              className="mt-8 inline-flex h-14 w-full items-center justify-center gap-2 bg-primary text-sm font-semibold uppercase tracking-[0.14em] text-black transition-colors hover:bg-foreground"
             >
               <Mail className="size-4" /> Apply by email
             </a>
             <p className="mt-3 text-center text-sm text-muted-foreground">{CONTACT_EMAIL}</p>
           </div>
 
-          <div className="mt-6 rounded-3xl border border-white/10 p-8">
-            <Users className="size-8 text-primary" />
+          <div className="mt-6 border border-white/15 p-6 md:p-8">
+            <Users className="size-6 text-primary" strokeWidth={1.5} />
             <h3 className="mt-4 text-xl font-semibold">Not ready for 1-on-1?</h3>
             <p className="mt-2 text-muted-foreground">
               Start in the Skool community with all LBM programs and get your questions answered there.

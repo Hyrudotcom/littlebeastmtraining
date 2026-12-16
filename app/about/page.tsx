@@ -6,7 +6,7 @@ export default function AboutPage() {
   return (
     <>
     <PageHero
-      eyebrow="About"
+      index="About" eyebrow="Coach and athlete"
       title={
         <>
           Meet <span className="text-primary">LittleBeastM.</span>
@@ -16,8 +16,8 @@ export default function AboutPage() {
     />
     <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:px-8 md:py-24 lg:grid-cols-[1fr_1.4fr]">
       <div className="lg:sticky lg:top-28 lg:self-start">
-        <div className="relative aspect-square overflow-hidden rounded-[2rem] border border-white/10">
-          <Image src="/images/lbm-hero.jpg" alt="LittleBeastM" fill sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover" />
+        <div className="relative aspect-square overflow-hidden border border-white/15">
+          <Image src="/images/lbm-hero.jpg" alt="LittleBeastM" fill sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover grayscale" />
         </div>
       </div>
       <div>
@@ -31,7 +31,7 @@ export default function AboutPage() {
           </p>
 
           {/* Bar-Barians Section */}
-          <div className="rounded-3xl border border-white/10 bg-[#0c0c0c] p-8">
+          <div className="border-l-2 border-primary py-2 pl-6">
             <h2 className="text-2xl font-semibold text-foreground mb-4">The Bar-Barians Legacy</h2>
             <p>
               At just <span className="text-foreground font-semibold">17 years old</span>, LBM was the first international and youngest member to join{' '}
@@ -58,7 +58,7 @@ export default function AboutPage() {
           </p>
 
           {/* FitnessFAQs Collaboration */}
-          <div className="rounded-3xl border border-white/10 bg-[#0c0c0c] p-8">
+          <div className="border-l-2 border-primary py-2 pl-6">
             <h2 className="text-2xl font-semibold text-foreground mb-4">FitnessFAQs Collaboration</h2>
             <p>
               In the early days of FitnessFAQs, LBM co-authored the popular{' '}

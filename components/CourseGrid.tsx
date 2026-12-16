@@ -1,45 +1,50 @@
-import { courseStatusLabel, skoolCourses, type CourseStatus } from '@/lib/site';
+import { courseStatusLabel, skoolCourses } from '@/lib/site';
 import { cn } from '@/lib/utils';
-
-const statusStyle: Record<CourseStatus, string> = {
-  live: 'bg-emerald-400/10 text-emerald-300 ring-emerald-400/30',
-  weekly: 'bg-primary/10 text-primary ring-primary/30',
-  building: 'bg-amber-300/10 text-amber-200 ring-amber-300/25',
-  soon: 'bg-white/5 text-foreground/60 ring-white/15',
-  season: 'bg-lime-300/10 text-lime-200 ring-lime-300/25',
-};
 
 interface CourseGridProps {
   limit?: number;
 }
 
+/** The Skool classroom as an indexed table. Status is a square marker and a word, never a badge. */
 export default function CourseGrid({ limit }: CourseGridProps) {
   const courses = limit ? skoolCourses.slice(0, limit) : skoolCourses;
   return (
-    <ol className="grid gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
-      {courses.map((course, i) => (
-        <li
-          key={course.title}
-          className="group relative flex flex-col bg-[#0c0c0c] p-7 transition-colors duration-300 hover:bg-[#121212]"
-        >
-          <div className="flex items-start justify-between gap-4">
-            <span className="font-display text-5xl text-white/10 transition-colors duration-300 group-hover:text-primary/70">
-              {String(i + 1).padStart(2, '0')}
-            </span>
-            <span
-              className={cn(
-                'rounded-full px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-wider ring-1 ring-inset',
-                statusStyle[course.status]
-              )}
-            >
-              {courseStatusLabel[course.status]}
-            </span>
-          </div>
-          <p className="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-foreground/40">{course.tag}</p>
-          <h3 className="mt-2 text-xl font-semibold leading-snug">{course.title}</h3>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{course.description}</p>
-        </li>
-      ))}
+    <ol className="grid border-l border-t border-white/15 sm:grid-cols-2 lg:grid-cols-3">
+      {courses.map((course, i) => {
+        const open = course.status === 'live' || course.status === 'weekly';
+        return (
+          <li
+            key={course.title}
+            className="group relative flex min-h-64 flex-col border-b border-r border-white/15 p-6 transition-colors duration-200 hover:bg-white/[0.03] md:p-8"
+          >
+            <span className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-primary transition-transform duration-300 group-hover:scale-x-100" />
+            <div className="flex items-start justify-between gap-4">
+              <span
+                className={cn(
+                  'font-display tabular text-6xl transition-colors duration-200',
+                  open ? 'text-outline-accent group-hover:text-primary' : 'text-outline'
+                )}
+              >
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <span
+                className={cn(
+                  'mt-2 flex items-center gap-2 text-[0.7rem] font-semibold uppercase tracking-[0.16em]',
+                  open ? 'text-primary' : 'text-foreground/45'
+                )}
+              >
+                <span className={cn('size-2', open ? 'bg-primary' : 'border border-foreground/45')} />
+                {courseStatusLabel[course.status]}
+              </span>
+            </div>
+            <p className="mt-10 text-[0.7rem] font-medium uppercase tracking-[0.18em] text-foreground/40">
+              {course.tag}
+            </p>
+            <h3 className={cn('mt-2 text-xl font-semibold leading-snug', !open && 'text-foreground/70')}>{course.title}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{course.description}</p>
+          </li>
+        );
+      })}
     </ol>
   );
 }

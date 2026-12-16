@@ -104,7 +104,7 @@ export default async function CategoryPage({ params }: Props) {
 
         {/* Header */}
         <div className="mb-12">
-          <span className="eyebrow">Video library</span>
+          <p className="folio"><b>Videos</b> Video library</p>
           <h1 className="font-display mt-5 mb-4 text-6xl md:text-8xl">{info.title}</h1>
           <p className="text-lg text-muted-foreground">
             {info.description}
@@ -121,7 +121,7 @@ export default async function CategoryPage({ params }: Props) {
               rel="noopener noreferrer"
               className="group block"
             >
-              <div className="relative aspect-video rounded-2xl overflow-hidden border border-white/10 hover:border-primary/60 transition-all duration-300">
+              <div className="relative aspect-video overflow-hidden border border-white/15 hover:border-primary transition-all duration-300">
                 {/* YouTube Thumbnail */}
                 <img
                   src={`https://img.youtube.com/vi/${video.id}/maxresdefault.jpg`}
@@ -130,8 +130,8 @@ export default async function CategoryPage({ params }: Props) {
                 />
                 {/* Play Button Overlay */}
                 <div className="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/10 transition-all duration-300">
-                  <div className="w-16 h-16 rounded-full bg-primary/90 flex items-center justify-center shadow-[0_0_20px_rgba(255,107,53,0.6)] group-hover:scale-110 transition-transform duration-300">
-                    <svg className="w-6 h-6 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
+                  <div className="w-14 h-14 bg-primary flex items-center justify-center">
+                    <svg className="w-6 h-6 text-black ml-1" fill="currentColor" viewBox="0 0 24 24">
                       <path d="M8 5v14l11-7z" />
                     </svg>
                   </div>
@@ -150,12 +150,12 @@ export default async function CategoryPage({ params }: Props) {
         </div>
 
         {/* YouTube CTA */}
-        <div className="mt-12 text-center">
+        <div className="mt-12">
           <a
             href="https://www.youtube.com/@littlebeastmtraining"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-14 items-center gap-2 rounded-full bg-primary px-8 text-sm font-semibold uppercase tracking-[0.12em] text-primary-foreground transition-colors hover:bg-[#ff7d4d]"
+            className="inline-flex h-14 items-center gap-2 bg-primary px-8 text-sm font-semibold uppercase tracking-[0.14em] text-black transition-colors hover:bg-foreground"
           >
             Watch More on YouTube
           </a>

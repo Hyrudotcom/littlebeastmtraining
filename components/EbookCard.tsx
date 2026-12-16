@@ -46,29 +46,26 @@ export default function EbookCard({
   return (
     <Link
       href={`/ebook/${slug}`}
-      className="group flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#0e0e0e] transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-[0_30px_60px_-30px_rgba(255,107,53,0.5)]"
+      className="group flex flex-col border border-white/15 bg-background transition-colors duration-200 hover:border-primary"
     >
-      <div className="relative aspect-[3/4] overflow-hidden bg-black">
+      <div className="relative aspect-[3/4] overflow-hidden border-b border-white/15 bg-black">
         <Image
           src={coverImage}
           alt={title}
           fill
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           sizes="(max-width: 1024px) 50vw, 25vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-        <span className="absolute bottom-4 left-4 rounded-full bg-black/70 px-3 py-1 text-sm font-semibold text-foreground backdrop-blur">
-          ${formattedPrice}
-        </span>
       </div>
-      <div className="flex flex-1 flex-col gap-4 p-4 md:p-5">
-        <h3 className="line-clamp-2 font-semibold leading-snug transition-colors group-hover:text-primary md:text-lg">
-          {title}
-        </h3>
+      <div className="flex flex-1 flex-col gap-5 p-4 md:p-5">
+        <div className="flex items-baseline justify-between gap-3">
+          <h3 className="line-clamp-2 font-semibold leading-snug md:text-lg">{title}</h3>
+          <span className="font-display tabular text-2xl text-primary">${formattedPrice.replace('.00', '')}</span>
+        </div>
         <button
           type="button"
           onClick={handleBuyNow}
-          className="mt-auto h-11 w-full rounded-full border border-white/15 text-xs font-semibold uppercase tracking-[0.12em] transition-all hover:border-primary hover:bg-primary hover:text-primary-foreground"
+          className="mt-auto flex h-11 w-full items-center justify-center border border-white/25 text-xs font-semibold uppercase tracking-[0.14em] transition-colors hover:border-primary hover:bg-primary hover:text-black"
         >
           Buy now
         </button>
