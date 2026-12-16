@@ -91,8 +91,8 @@ export default async function CategoryPage({ params }: Props) {
   }
 
   return (
-    <div className="container mx-auto px-4 py-12 md:py-16">
-      <div className="max-w-6xl mx-auto">
+    <div className="mx-auto max-w-7xl px-5 pb-24 pt-32 md:px-8 md:pt-40">
+      <div>
         {/* Back Link */}
         <Link
           href="/video-library"
@@ -104,9 +104,8 @@ export default async function CategoryPage({ params }: Props) {
 
         {/* Header */}
         <div className="mb-12">
-          <h1 className="text-3xl md:text-5xl font-bold mb-4">
-            <span className="text-primary drop-shadow-[0_0_20px_rgba(255,107,53,0.6)]">{info.title}</span>
-          </h1>
+          <span className="eyebrow">Video library</span>
+          <h1 className="font-display mt-5 mb-4 text-6xl md:text-8xl">{info.title}</h1>
           <p className="text-lg text-muted-foreground">
             {info.description}
           </p>
@@ -122,7 +121,7 @@ export default async function CategoryPage({ params }: Props) {
               rel="noopener noreferrer"
               className="group block"
             >
-              <div className="relative aspect-video rounded-xl overflow-hidden border border-border/50 hover:border-primary/50 transition-all duration-300">
+              <div className="relative aspect-video rounded-2xl overflow-hidden border border-white/10 hover:border-primary/60 transition-all duration-300">
                 {/* YouTube Thumbnail */}
                 <img
                   src={`https://img.youtube.com/vi/${video.id}/maxresdefault.jpg`}
@@ -156,7 +155,7 @@ export default async function CategoryPage({ params }: Props) {
             href="https://www.youtube.com/@littlebeastmtraining"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground font-semibold rounded-xl hover:scale-105 transition-transform duration-300 shadow-[0_0_20px_rgba(255,107,53,0.4)]"
+            className="inline-flex h-14 items-center gap-2 rounded-full bg-primary px-8 text-sm font-semibold uppercase tracking-[0.12em] text-primary-foreground transition-colors hover:bg-[#ff7d4d]"
           >
             Watch More on YouTube
           </a>

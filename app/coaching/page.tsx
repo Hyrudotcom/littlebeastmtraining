@@ -1,119 +1,155 @@
-'use client';
+import type { Metadata } from 'next';
+import { Mail, Users } from 'lucide-react';
+import PageHero from '@/components/PageHero';
+import JoinButton from '@/components/JoinButton';
+import { CONTACT_EMAIL } from '@/lib/site';
 
-import { Mail } from 'lucide-react';
+export const metadata: Metadata = {
+  title: 'Online Coaching | Little Beast M Training',
+};
+
+const sections = [
+  {
+    title: 'The program',
+    body: (
+      <>
+        <p>
+          A <span className="font-semibold text-foreground">3-month program</span> split into 3 phases of 4 weeks.
+          Each phase is custom-built for your goals, current level and needs.
+        </p>
+        <p>
+          After each finished phase a new one is programmed, based on your progress, performance and our
+          communication.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: 'The approach',
+    body: (
+      <>
+        <p>
+          We build a <span className="font-semibold text-foreground">healthy, mobile, strong, bulletproof body</span>{' '}
+          while working towards your goals.
+        </p>
+        <p>
+          Getting healthy, fixing weak links and old or current injuries, and building a solid foundation comes
+          first. Without a good foundation we won&apos;t get anywhere. We work realistically, step by step.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: 'Video coaching',
+    body: (
+      <>
+        <p>
+          In the first week of each phase you record your exercises, so I can check your technique and adjust
+          the program if needed.
+        </p>
+        <p>
+          In the last week you send a progress video, and we decide together what to work on next. Video support
+          can continue throughout the phase, depending on what you need.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: 'Ongoing support',
+    body: (
+      <>
+        <p>
+          We stay in contact as much as possible. I answer questions ASAP and check in regularly. Nothing goes
+          unanswered.
+        </p>
+        <p>
+          The coaching is <span className="font-semibold text-foreground">very personal</span> if you want it to
+          be, through WhatsApp and live video corrections.
+        </p>
+      </>
+    ),
+  },
+];
+
+const goals = [
+  'Calisthenics',
+  'Street Lifting',
+  'Hypertrophy',
+  'Muscle Building',
+  'Hybrid Training',
+  'Handbalancing',
+  'Weightlifting',
+  'Mobility',
+  'Getting Healthier',
+];
 
 export default function CoachingPage() {
   return (
-    <div className="container mx-auto px-4 py-16 md:py-24">
-      <div className="max-w-3xl mx-auto">
-        <h1 className="text-4xl md:text-5xl font-bold mb-6 text-center">
-          Online <span className="text-primary drop-shadow-[0_0_20px_rgba(255,107,53,0.7)]">Coaching</span>
-        </h1>
-        <p className="text-center text-muted-foreground mb-12 text-lg">
-          Personalized training program and coaching tailored to your personal goals and needs. For any level, female or male.
-        </p>
+    <>
+      <PageHero
+        eyebrow="1-on-1 online coaching"
+        title={
+          <>
+            Coached by <span className="text-primary">LBM.</span>
+          </>
+        }
+        intro="A personal training program and coaching built around your goals. Any level, female or male."
+      />
 
-        <div className="space-y-8 text-lg text-muted-foreground leading-relaxed">
-          {/* Program Structure */}
-          <div className="bg-card border border-border rounded-xl p-6">
-            <h2 className="text-2xl font-bold text-foreground mb-4">The Program</h2>
-            <p className="mb-4">
-              I offer a <span className="text-foreground font-semibold">3-month program</span> split into 3 phases of 4 weeks each. Each phase is custom-built for your goals, current level, and needs.
-            </p>
-            <p>
-              After each finished training phase a new phase is programmed, based on training progress, performance and communication with LBM.
-            </p>
-          </div>
-
-          {/* Philosophy */}
-          <div className="bg-card border border-border rounded-xl p-6">
-            <h2 className="text-2xl font-bold text-foreground mb-4">The Approach</h2>
-            <p className="mb-4">
-              We work to build a <span className="text-foreground font-semibold">healthy, mobile, strong, bullet-proof body</span> while working towards your goals.
-            </p>
-            <p>
-              Getting healthy, fixing weak links, previous/current injuries, and building a solid foundation comes first. Without a good foundation, we won&apos;t get anywhere. We work realistically, step by step towards your goals in the right progressive way.
-            </p>
-          </div>
-
-          {/* Video Coaching */}
-          <div className="bg-card border border-border rounded-xl p-6">
-            <h2 className="text-2xl font-bold text-foreground mb-4">Video Coaching</h2>
-            <p className="mb-4">
-              In the first week of each phase, you&apos;ll record your exercises on video. This allows me to see if you&apos;re performing everything correctly and coach you optimally - making program adjustments if needed.
-            </p>
-            <p>
-              In the last week of each training phase, a progress video is sent in to evaluate what we need to work on in the next phase. We&apos;ll discuss and refine each phase to be better than the last. This video support can be done throughout the whole training phase - that really depends on the client.
-            </p>
-          </div>
-
-          {/* Support */}
-          <div className="bg-card border border-border rounded-xl p-6">
-            <h2 className="text-2xl font-bold text-foreground mb-4">Ongoing Support</h2>
-            <p className="mb-4">
-              Throughout the online coaching, we keep in contact as much as possible - the more the better. I answer questions ASAP and check in regularly. Nothing goes unanswered.
-            </p>
-            <p>
-              The more effort you put into communication, the more you&apos;ll get out of it. The coaching is <span className="text-foreground font-semibold">very personal</span> if the client desires - contact is held with WhatsApp communication and/or live video corrections.
-            </p>
-          </div>
-
-          {/* What I Work With */}
-          <div className="bg-card border border-border rounded-xl p-6">
-            <h2 className="text-2xl font-bold text-foreground mb-4">Goals I Work With</h2>
-            <div className="flex flex-wrap gap-2">
-              {['Calisthenics', 'Street Lifting', 'Hypertrophy', 'Muscle Building', 'Hybrid Training', 'Handbalancing', 'Weightlifting', 'Mobility', 'Getting Healthier'].map((goal) => (
-                <span key={goal} className="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium">
-                  {goal}
+      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:px-8 md:py-24 lg:grid-cols-[1.5fr_1fr]">
+        <div className="space-y-px overflow-hidden rounded-3xl border border-white/10 bg-white/10">
+          {sections.map((s, i) => (
+            <div key={s.title} className="grid gap-4 bg-[#0c0c0c] p-8 md:grid-cols-[8rem_1fr] md:p-10">
+              <span className="font-display text-5xl text-primary/80">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <h2 className="text-2xl font-semibold">{s.title}</h2>
+                <div className="mt-4 space-y-4 leading-relaxed text-muted-foreground">{s.body}</div>
+              </div>
+            </div>
+          ))}
+          <div className="bg-[#0c0c0c] p-8 md:p-10">
+            <h2 className="text-2xl font-semibold">Goals I work with</h2>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {goals.map((g) => (
+                <span key={g} className="rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">
+                  {g}
                 </span>
               ))}
             </div>
-            <p className="mt-4">
-              The more specific you can be about your goals, the better. You set the goals you truly want to achieve!
-            </p>
-          </div>
-
-          {/* Pricing */}
-          <div className="bg-gradient-to-br from-primary/20 via-primary/10 to-transparent border border-primary/30 rounded-xl p-8 text-center">
-            <h2 className="text-2xl font-bold text-foreground mb-2">Investment</h2>
-            <div className="text-5xl font-bold text-primary drop-shadow-[0_0_20px_rgba(255,107,53,0.6)] mb-2">
-              &euro;450
-            </div>
-            <p className="text-foreground mb-4">
-              3 phases of coaching, programming &amp; support
-            </p>
-            <p className="text-sm text-muted-foreground mb-2">
-              (each phase can be slightly longer than 4 weeks)
-            </p>
-            <div className="border-t border-border/50 pt-4 mt-4">
-              <p className="text-muted-foreground">
-                Payment per phase: <span className="text-foreground font-semibold">&euro;150</span>
-              </p>
-            </div>
-          </div>
-
-          {/* CTA */}
-          <div className="text-center pt-8">
-            <h3 className="text-2xl font-bold text-foreground mb-4">Ready to Start Training?</h3>
-            <p className="mb-2 text-muted-foreground">
-              Or still have some questions?
-            </p>
-            <p className="mb-6 text-muted-foreground">
-              Send me an email!
-            </p>
-            <a
-              href="mailto:littlebeastmtraining@gmail.com?subject=Online Coaching Inquiry"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-primary-foreground font-semibold text-lg rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(255,107,53,0.6)]"
-            >
-              <Mail size={20} />
-              Contact Me
-            </a>
-            <p className="mt-4 text-sm text-muted-foreground">
-              littlebeastmtraining@gmail.com
+            <p className="mt-5 text-muted-foreground">
+              The more specific you are about your goals, the better. You set the goals you truly want to achieve.
             </p>
           </div>
         </div>
-      </div>
-    </div>
+
+        <aside className="lg:sticky lg:top-28 lg:self-start">
+          <div className="grain relative overflow-hidden rounded-[2rem] border border-primary/40 bg-gradient-to-b from-primary/25 via-[#120904] to-[#0c0c0c] p-8 md:p-10">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-foreground/60">Investment</p>
+            <p className="font-display mt-4 text-8xl text-primary">€450</p>
+            <p className="mt-2 text-foreground">3 phases of coaching, programming &amp; support</p>
+            <p className="mt-1 text-sm text-muted-foreground">(each phase can run slightly longer than 4 weeks)</p>
+            <div className="mt-6 border-t border-white/10 pt-6 text-muted-foreground">
+              Or pay per phase: <span className="font-semibold text-foreground">€150</span>
+            </div>
+            <a
+              href={`mailto:${CONTACT_EMAIL}?subject=Online Coaching Inquiry`}
+              className="mt-8 inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-primary text-sm font-semibold uppercase tracking-[0.12em] text-primary-foreground transition-colors hover:bg-[#ff7d4d]"
+            >
+              <Mail className="size-4" /> Apply by email
+            </a>
+            <p className="mt-3 text-center text-sm text-muted-foreground">{CONTACT_EMAIL}</p>
+          </div>
+
+          <div className="mt-6 rounded-3xl border border-white/10 p-8">
+            <Users className="size-8 text-primary" />
+            <h3 className="mt-4 text-xl font-semibold">Not ready for 1-on-1?</h3>
+            <p className="mt-2 text-muted-foreground">
+              Start in the Skool community with all LBM programs and get your questions answered there.
+            </p>
+            <JoinButton className="mt-6" />
+          </div>
+        </aside>
+      </section>
+    </>
   );
 }

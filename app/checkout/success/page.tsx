@@ -15,7 +15,7 @@ export default async function SuccessPage({ searchParams }: SuccessPageProps) {
 
   if (!sessionId) {
     return (
-      <div className="container mx-auto px-4 py-12 text-center">
+      <div className="container mx-auto px-4 pt-32 pb-16 text-center">
         <h1 className="text-3xl font-bold mb-4">Invalid Session</h1>
         <p className="text-muted-foreground mb-8">
           No checkout session found. Please try again.
@@ -32,7 +32,7 @@ export default async function SuccessPage({ searchParams }: SuccessPageProps) {
 
     if (session.payment_status !== 'paid') {
       return (
-        <div className="container mx-auto px-4 py-12 text-center">
+        <div className="container mx-auto px-4 pt-32 pb-16 text-center">
           <h1 className="text-3xl font-bold mb-4">Payment Pending</h1>
           <p className="text-muted-foreground mb-8">
             Your payment is still being processed. Please wait a moment and refresh this page.
@@ -63,7 +63,7 @@ export default async function SuccessPage({ searchParams }: SuccessPageProps) {
     const downloadToken = order?.downloads[0]?.token;
 
     return (
-      <div className="container mx-auto px-4 py-12 max-w-2xl">
+      <div className="container mx-auto px-4 pt-32 pb-16 max-w-2xl">
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center w-16 h-16 bg-green-500/20 rounded-full mb-4">
             <svg
@@ -143,7 +143,7 @@ export default async function SuccessPage({ searchParams }: SuccessPageProps) {
   } catch (error) {
     console.error('Success page error:', error);
     return (
-      <div className="container mx-auto px-4 py-12 text-center">
+      <div className="container mx-auto px-4 pt-32 pb-16 text-center">
         <h1 className="text-3xl font-bold mb-4">Something Went Wrong</h1>
         <p className="text-muted-foreground mb-8">
           We could not retrieve your order details. Please check your email for the download link.

@@ -2,64 +2,115 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
+import { Menu, X } from 'lucide-react';
+import JoinButton from '@/components/JoinButton';
+import { cn } from '@/lib/utils';
 
 const navLinks = [
-  { href: '/', label: 'Training Programs' },
+  { href: '/membership', label: 'Membership' },
+  { href: '/programs', label: 'Programs' },
   { href: '/coaching', label: 'Coaching' },
-  { href: '/video-library', label: 'Video Library' },
+  { href: '/video-library', label: 'Videos' },
   { href: '/about', label: 'About' },
 ];
 
 export default function Header() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  if (pathname?.startsWith('/admin')) return null;
+
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-gradient-to-r from-background via-background to-background backdrop-blur-xl">
-      {/* Subtle gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-r from-primary/15 via-transparent to-primary/15 pointer-events-none" />
+    <header
+      className={cn(
+        'fixed inset-x-0 top-0 z-50 transition-all duration-300',
+        scrolled || open
+          ? 'border-b border-white/10 bg-background/80 backdrop-blur-xl'
+          : 'border-b border-transparent bg-gradient-to-b from-black/70 to-transparent'
+      )}
+    >
+      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-5 md:h-20 md:px-8">
+        <Link href="/" className="group flex items-center gap-3" aria-label="LBM Training home">
+          <Image
+            src="/images/lbm-figure.png"
+            alt=""
+            width={70}
+            height={26}
+            className="h-auto w-14 transition-transform duration-300 group-hover:-translate-y-0.5 md:w-16"
+            priority
+          />
+          <span className="font-display text-2xl leading-none md:text-[1.7rem]">
+            LBM <span className="text-primary">Training</span>
+          </span>
+        </Link>
 
-      {/* Bottom glow line - stronger */}
-      <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-primary to-transparent shadow-[0_0_30px_rgba(255,107,53,1),0_0_60px_rgba(255,107,53,0.6)]" />
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
+          {navLinks.map((link) => {
+            const active = pathname === link.href || pathname?.startsWith(link.href + '/');
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={cn(
+                  'relative rounded-full px-4 py-2 text-sm font-medium transition-colors',
+                  active ? 'text-foreground' : 'text-foreground/65 hover:text-foreground'
+                )}
+              >
+                {link.label}
+                <span
+                  className={cn(
+                    'absolute inset-x-4 -bottom-0.5 h-0.5 origin-left rounded-full bg-primary transition-transform duration-300',
+                    active ? 'scale-x-100' : 'scale-x-0'
+                  )}
+                />
+              </Link>
+            );
+          })}
+        </nav>
 
-      <div className="container mx-auto px-4 py-8 relative">
-        <div className="flex items-center justify-between">
-          {/* Logo */}
-          <Link
-            href="/"
-            className="group flex items-center gap-3"
+        <div className="flex items-center gap-3">
+          <JoinButton className="hidden sm:inline-flex">Join</JoinButton>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            className="inline-flex size-11 items-center justify-center rounded-full border border-white/15 text-foreground lg:hidden"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
           >
-            <Image
-              src="/images/lbm-logo.png"
-              alt="LBM Training"
-              width={80}
-              height={80}
-              className="rounded-full object-cover transition-transform duration-300 group-hover:scale-105"
-            />
-            <span className="hidden sm:block text-xl font-bold tracking-tight uppercase">
-              <span className="text-foreground">LBM</span>{' '}
-              <span className="text-primary">Training</span>
-            </span>
-          </Link>
+            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          </button>
+        </div>
+      </div>
 
-          {/* Navigation Links */}
-          <nav className="flex items-center gap-4 sm:gap-8">
+      {open && (
+        <div className="border-t border-white/10 bg-background/95 px-5 pb-8 pt-4 backdrop-blur-xl lg:hidden">
+          <nav className="flex flex-col" aria-label="Mobile">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="relative px-4 py-2 text-base md:text-lg font-semibold text-white transition-all duration-300 hover:text-white group"
+                onClick={() => setOpen(false)}
+                className="font-display border-b border-white/5 py-4 text-3xl text-foreground/90 hover:text-primary"
               >
-                {/* Hover background glow */}
-                <span className="absolute inset-0 rounded-lg bg-primary/0 group-hover:bg-primary/25 transition-all duration-300 group-hover:shadow-[0_0_25px_rgba(255,107,53,0.5)]" />
-
-                {/* Bottom line indicator - stronger glow */}
-                <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[3px] bg-primary group-hover:w-3/4 transition-all duration-300 rounded-full shadow-[0_0_20px_rgba(255,107,53,1),0_0_40px_rgba(255,107,53,0.8)]" />
-
-                {/* Text glow on hover */}
-                <span className="relative group-hover:drop-shadow-[0_0_15px_rgba(255,107,53,1)]">{link.label}</span>
+                {link.label}
               </Link>
             ))}
           </nav>
+          <JoinButton size="lg" className="mt-6 w-full">
+            Join the community
+          </JoinButton>
         </div>
-      </div>
+      )}
     </header>
   );
 }

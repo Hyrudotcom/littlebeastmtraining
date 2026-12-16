@@ -34,7 +34,7 @@ export default async function DownloadErrorPage({ searchParams }: ErrorPageProps
   const error = errorMessages[reason] || errorMessages.error;
 
   return (
-    <div className="container mx-auto px-4 py-12 max-w-lg text-center">
+    <div className="container mx-auto px-4 pt-32 pb-16 max-w-lg text-center">
       <div className="inline-flex items-center justify-center w-16 h-16 bg-destructive/20 rounded-full mb-6">
         <svg
           className="w-8 h-8 text-destructive"

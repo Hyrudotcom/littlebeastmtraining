@@ -32,7 +32,7 @@ export default function BuyButton({ slug }: BuyButtonProps) {
   return (
     <Button
       onClick={handleBuyNow}
-      className="w-full md:w-auto px-12 font-bold uppercase tracking-wide text-lg py-6 shadow-[0_0_20px_rgba(255,107,53,0.4)] hover:shadow-[0_0_30px_rgba(255,107,53,0.6)]"
+      className="h-14 w-full rounded-full px-12 text-sm font-semibold uppercase tracking-[0.12em] shadow-[0_10px_40px_-10px_rgba(255,107,53,0.8)] md:w-auto"
       size="lg"
     >
       Buy Now
