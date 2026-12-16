@@ -35,7 +35,7 @@ const columns = [
 
 export default function Footer() {
   const pathname = usePathname();
-  if (pathname?.startsWith('/admin')) return null;
+  if (pathname?.startsWith('/admin') || pathname?.startsWith('/design/')) return null;
 
   return (
     <footer className="relative mt-auto overflow-hidden border-t border-white/10 bg-[#050505]">
