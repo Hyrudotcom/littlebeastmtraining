@@ -1,12 +1,11 @@
 // Central place for site-wide links and membership content.
 
 /**
- * The LittleBeastM Skool community URL.
- * Set NEXT_PUBLIC_SKOOL_URL in the environment (e.g. on Vercel), or replace the
- * fallback below with the real community link, e.g. https://www.skool.com/<your-group>.
+ * The LittleBeastM Skool community. Join buttons go to the public /about page,
+ * which is where non-members can join (the classroom is members-only).
+ * NEXT_PUBLIC_SKOOL_URL can override it, e.g. for a tracked link.
  */
-export const SKOOL_URL =
-  process.env.NEXT_PUBLIC_SKOOL_URL || 'https://www.skool.com/REPLACE-WITH-LITTLEBEASTM-GROUP';
+export const SKOOL_URL = process.env.NEXT_PUBLIC_SKOOL_URL || 'https://www.skool.com/littlebeastm-3516/about';
 
 export const YOUTUBE_URL = 'https://www.youtube.com/@littlebeastmtraining';
 export const INSTAGRAM_URL = 'https://instagram.com/littlebeastm';
