@@ -1,13 +1,17 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import { getSortedEbooks } from '@/lib/ebooks';
 import EbookCard from '@/components/EbookCard';
 import BundleCard from '@/components/BundleCard';
 import PageHero from '@/components/PageHero';
 import JoinButton from '@/components/JoinButton';
 
-export const metadata: Metadata = {
-  title: 'E-book Programs | Little Beast M Training',
-};
+export const metadata: Metadata = pageMeta({
+  title: 'E-book Training Programs',
+  description:
+    'Standalone LittleBeastM e-books: The LBM Blueprint, Elite Weighted Dips, Press to Handstand and LBM Nutrition. Instant PDF download, or get all four in the bundle.',
+  path: '/programs',
+});
 
 export default async function ProgramsPage() {
   const sorted = await getSortedEbooks();

@@ -1,6 +1,9 @@
 import { redirect } from 'next/navigation';
 import { getSession } from '@/lib/auth';
 import AdminNav from '@/components/AdminNav';
+import { noIndex } from '@/lib/seo';
+
+export const metadata = { ...noIndex, title: 'Admin' };
 
 export default async function AdminLayout({
   children,

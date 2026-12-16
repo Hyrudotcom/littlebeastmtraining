@@ -1,5 +1,11 @@
 // Central place for site-wide links and membership content.
 
+/** Canonical origin, used for metadata, the sitemap and share images. */
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://littlebeastm.com').replace(/\/$/, '');
+export const SITE_NAME = 'LBM Training';
+export const SITE_DESCRIPTION =
+  'Train with LittleBeastM: ring muscle-ups, handstands, mobility, hybrid strength and nutrition programs in one Skool community, plus e-books, free videos and 1-on-1 coaching.';
+
 /**
  * The LittleBeastM Skool community. Join buttons go to the public /about page,
  * which is where non-members can join (the classroom is members-only).

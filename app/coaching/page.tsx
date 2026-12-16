@@ -1,12 +1,16 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import { Mail, Users } from 'lucide-react';
 import PageHero from '@/components/PageHero';
 import JoinButton from '@/components/JoinButton';
 import { CONTACT_EMAIL } from '@/lib/site';
 
-export const metadata: Metadata = {
-  title: 'Online Coaching | Little Beast M Training',
-};
+export const metadata: Metadata = pageMeta({
+  title: 'Online Calisthenics Coaching',
+  description:
+    '1-on-1 online coaching with LittleBeastM: a 3-month program in 3 phases, custom-built around your goals, level and schedule, with direct feedback.',
+  path: '/coaching',
+});
 
 const sections = [
   {

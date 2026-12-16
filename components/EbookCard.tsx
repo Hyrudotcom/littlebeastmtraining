@@ -57,9 +57,9 @@ export default function EbookCard({
           sizes="(max-width: 1024px) 50vw, 25vw"
         />
       </div>
-      <div className="flex flex-1 flex-col gap-5 p-4 md:p-5">
-        <div className="flex items-baseline justify-between gap-3">
-          <h3 className="line-clamp-2 font-semibold leading-snug md:text-lg">{title}</h3>
+      <div className="flex flex-1 flex-col gap-4 p-3.5 sm:gap-5 sm:p-4 md:p-5">
+        <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
+          <h3 className="line-clamp-2 text-sm font-semibold leading-snug sm:text-base md:text-lg">{title}</h3>
           <span className="font-display tabular text-2xl text-primary">${formattedPrice.replace('.00', '')}</span>
         </div>
         <button
