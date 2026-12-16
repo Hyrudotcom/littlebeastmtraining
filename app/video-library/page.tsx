@@ -1,4 +1,7 @@
+import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
+import { pageMeta } from '@/lib/seo';
 import { ArrowUpRight, Play } from 'lucide-react';
 import PageHero from '@/components/PageHero';
 import JoinButton from '@/components/JoinButton';
@@ -42,6 +45,13 @@ const categories = [
   },
 ];
 
+export const metadata: Metadata = pageMeta({
+  title: 'Free Calisthenics Video Library',
+  description:
+    'Free LittleBeastM training videos sorted by topic: calisthenics, weighted dips, handstands, ring training, mobility and technique tutorials.',
+  path: '/video-library',
+});
+
 export default function VideoLibraryPage() {
   return (
     <>
@@ -60,11 +70,14 @@ export default function VideoLibraryPage() {
             <Link
               key={category.slug}
               href={`/video-library/${category.slug}`}
-              className="group relative flex min-h-[20rem] flex-col justify-end overflow-hidden border-b border-r border-white/15 p-6 md:p-8"
+              className="group relative flex min-h-[15rem] flex-col md:min-h-[20rem] justify-end overflow-hidden border-b border-r border-white/15 p-6 md:p-8"
             >
-              <div
-                className="absolute inset-0 bg-cover bg-center opacity-25 grayscale transition-all duration-500 group-hover:scale-105 group-hover:opacity-40 group-hover:grayscale-0"
-                style={{ backgroundImage: `url(${category.image})` }}
+              <Image
+                src={category.image}
+                alt=""
+                fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                className="object-cover opacity-25 grayscale transition-all duration-500 group-hover:scale-105 group-hover:opacity-40 group-hover:grayscale-0"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-background/20" />
               <span className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-primary transition-transform duration-300 group-hover:scale-x-100" />

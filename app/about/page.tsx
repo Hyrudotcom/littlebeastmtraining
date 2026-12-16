@@ -1,6 +1,15 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
+import { pageMeta } from '@/lib/seo';
 import PageHero from '@/components/PageHero';
 import JoinButton from '@/components/JoinButton';
+
+export const metadata: Metadata = pageMeta({
+  title: 'About LittleBeastM',
+  description:
+    'Meet LittleBeastM: calisthenics coach and athlete. 90 kg weighted pull-ups, 110 kg dips, 10 ninety-degree push-ups in one set, and years of coaching.',
+  path: '/about',
+});
 
 export default function AboutPage() {
   return (

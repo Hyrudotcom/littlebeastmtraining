@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import Image from 'next/image';
 import { Check } from 'lucide-react';
 import PageHero from '@/components/PageHero';
@@ -8,11 +9,12 @@ import MembershipPerks from '@/components/MembershipPerks';
 import SectionHead from '@/components/SectionHead';
 import { skoolCourses } from '@/lib/site';
 
-export const metadata: Metadata = {
-  title: 'Membership | Join the LBM Community on Skool',
+export const metadata: Metadata = pageMeta({
+  title: 'Membership: Join the LBM Community on Skool',
   description:
-    'Join the LittleBeastM community on Skool: ring muscle-ups, HSPU, handstands, mobility, hanging, breathwork, hybrid training and nutrition.',
-};
+    'Join the LittleBeastM community on Skool: ring muscle-ups, HSPU, handstands, mobility, hanging, breathwork, hybrid training and nutrition programs, with weekly updates.',
+  path: '/membership',
+});
 
 const steps = [
   { n: '01', title: 'Join on Skool', body: 'Open the community on Skool and create your account.' },

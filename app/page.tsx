@@ -51,19 +51,19 @@ export default async function HomePage() {
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent md:bg-gradient-to-r md:from-background md:via-background/20 md:to-transparent" />
         </div>
 
-        <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-5 pb-12 pt-32 md:px-8 md:pb-16">
-          <p className="folio">
+        <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-5 pb-8 pt-28 md:px-8 md:pb-16 md:pt-32">
+          <p className="folio max-md:text-foreground/80!">
             <b>LBM</b> Community on Skool
           </p>
-          <h1 className="font-display mt-8 text-[clamp(4.2rem,12.5vw,11rem)]">
+          <h1 className="font-display mt-5 text-[clamp(4.2rem,12.5vw,11rem)] md:mt-8">
             Build a
             <br />
             <span className="text-primary">bulletproof</span>
             <br />
             body.
           </h1>
-          <div className="mt-10 grid gap-8 md:grid-cols-12 md:gap-8">
-            <p className="max-w-xl text-lg leading-relaxed text-foreground/80 md:col-span-5 md:text-xl">
+          <div className="mt-6 grid gap-6 md:mt-10 md:grid-cols-12 md:gap-8">
+            <p className="max-w-xl text-[1.0625rem] leading-relaxed text-foreground/85 md:col-span-5 md:text-xl">
               Muscle-ups, handstands, mobility, hybrid strength and nutrition. Every LittleBeastM program in one
               membership, with a community that trains alongside you.
             </p>
@@ -71,7 +71,7 @@ export default async function HomePage() {
               <JoinButton size="lg" />
               <a
                 href="#membership"
-                className="inline-flex h-16 items-center justify-center border border-white/25 px-7 text-sm font-semibold uppercase tracking-[0.14em] transition-colors hover:border-foreground"
+                className="inline-flex h-14 items-center justify-center border border-white/25 px-7 text-sm sm:h-16 font-semibold uppercase tracking-[0.14em] transition-colors hover:border-foreground"
               >
                 See what&apos;s inside
               </a>

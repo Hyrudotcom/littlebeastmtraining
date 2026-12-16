@@ -1,4 +1,7 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
+import { pageMeta } from '@/lib/seo';
+import { videoCategories as categoryInfo } from '@/lib/videos';
 import { ArrowLeft } from 'lucide-react';
 import { notFound } from 'next/navigation';
 
@@ -50,35 +53,19 @@ const videos = [
   },
 ];
 
-const categoryInfo: Record<string, { title: string; description: string }> = {
-  calisthenics: {
-    title: 'Calisthenics',
-    description: 'Bodyweight strength exercises and training videos',
-  },
-  'weighted-dips': {
-    title: 'Weighted Dips',
-    description: 'Heavy dip progressions, techniques and world-class performances',
-  },
-  handstands: {
-    title: 'Handstands',
-    description: 'Balance work, presses and handstand skill tutorials',
-  },
-  'ring-training': {
-    title: 'Ring Training',
-    description: 'Gymnastics ring exercises and progressions',
-  },
-  mobility: {
-    title: 'Mobility',
-    description: 'Flexibility, mobility flows and stretching routines',
-  },
-  tutorials: {
-    title: 'Tutorials',
-    description: 'Skill breakdowns, technique tips and how-to guides',
-  },
-};
-
 interface Props {
   params: Promise<{ category: string }>;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { category } = await params;
+  const info = categoryInfo[category];
+  if (!info) return { title: 'Videos' };
+  return pageMeta({
+    title: `${info.title} Videos`,
+    description: `${info.description}. Free LittleBeastM training videos, plus full programs in the LBM community.`,
+    path: `/video-library/${category}`,
+  });
 }
 
 export default async function CategoryPage({ params }: Props) {
@@ -113,7 +100,7 @@ export default async function CategoryPage({ params }: Props) {
 
         {/* Videos Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {videos.map((video) => (
+          {videos.map((video, i) => (
             <a
               key={video.id}
               href={`https://www.youtube.com/watch?v=${video.id}`}
@@ -123,8 +110,16 @@ export default async function CategoryPage({ params }: Props) {
             >
               <div className="relative aspect-video overflow-hidden border border-white/15 hover:border-primary transition-all duration-300">
                 {/* YouTube Thumbnail */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={`https://img.youtube.com/vi/${video.id}/maxresdefault.jpg`}
+                  src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
+                  srcSet={`https://i.ytimg.com/vi/${video.id}/mqdefault.jpg 320w, https://i.ytimg.com/vi/${video.id}/hqdefault.jpg 480w, https://i.ytimg.com/vi/${video.id}/maxresdefault.jpg 1280w`}
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 400px"
+                  width={480}
+                  height={270}
+                  loading={i < 1 ? 'eager' : 'lazy'}
+                  fetchPriority={i < 1 ? 'high' : 'auto'}
+                  decoding="async"
                   alt={video.title}
                   className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-300 group-hover:scale-105"
                 />
@@ -138,9 +133,9 @@ export default async function CategoryPage({ params }: Props) {
                 </div>
               </div>
               <div className="mt-3">
-                <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors line-clamp-2">
+                <h2 className="font-semibold text-foreground group-hover:text-primary transition-colors line-clamp-2">
                   {video.title}
-                </h3>
+                </h2>
                 <p className="text-sm text-muted-foreground mt-1">
                   {video.views}
                 </p>
