@@ -22,9 +22,9 @@ export default function JoinButton({
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        'group inline-flex items-center justify-between gap-6 font-semibold uppercase tracking-[0.14em] transition-colors duration-200',
+        'group inline-flex items-center justify-between gap-4 font-semibold transition-colors duration-200',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
-        size === 'lg' ? 'h-16 pl-7 pr-5 text-sm' : 'h-11 pl-5 pr-4 text-xs',
+        size === 'lg' ? 'h-14 pl-6 pr-5 text-base' : 'h-10 pl-4 pr-3.5 text-sm',
         variant === 'accent' && 'bg-primary text-black hover:bg-foreground',
         variant === 'ink' && 'bg-black text-foreground hover:bg-foreground hover:text-black',
         variant === 'outline' && 'border border-white/25 text-foreground hover:border-primary hover:text-primary',

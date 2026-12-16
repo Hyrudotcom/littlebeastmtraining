@@ -65,7 +65,7 @@ export default function EbookCard({
         <button
           type="button"
           onClick={handleBuyNow}
-          className="mt-auto flex h-11 w-full items-center justify-center border border-white/25 text-xs font-semibold uppercase tracking-[0.14em] transition-colors hover:border-primary hover:bg-primary hover:text-black"
+          className="mt-auto flex h-11 w-full items-center justify-center border border-white/25 text-sm font-medium transition-colors hover:border-primary hover:bg-primary hover:text-black"
         >
           Buy now
         </button>

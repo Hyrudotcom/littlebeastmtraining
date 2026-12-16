@@ -73,7 +73,7 @@ export default function MembershipPage() {
         <div className="mt-12 grid border-l border-t border-white/15 md:grid-cols-3">
           {steps.map((s) => (
             <div key={s.n} className="border-b border-r border-white/15 p-6 md:p-8">
-              <span className="font-display tabular text-8xl text-outline-accent">{s.n}</span>
+              <span className="font-display tabular text-6xl text-outline-accent">{s.n}</span>
               <h3 className="mt-6 text-xl font-semibold">{s.title}</h3>
               <p className="mt-2 text-muted-foreground">{s.body}</p>
             </div>
@@ -87,7 +87,7 @@ export default function MembershipPage() {
             <Image src="/images/lbm-hero.jpg" alt="LittleBeastM" fill sizes="(max-width: 768px) 100vw, 45vw" className="object-cover grayscale" />
           </div>
           <div>
-            <blockquote className="font-display text-4xl md:text-6xl">
+            <blockquote className="font-display text-2xl md:text-4xl">
               &ldquo;If I can do it, with my help, <span className="text-primary">you shall do it.</span>&rdquo;
             </blockquote>
             <p className="mt-6 text-muted-foreground">

@@ -11,8 +11,9 @@ import { cn } from '@/lib/utils';
 const navLinks = [
   { href: '/membership', label: 'Membership' },
   { href: '/programs', label: 'Programs' },
+  { href: '/workouts', label: 'Workouts' },
+  { href: '/knowledge', label: 'Knowledge' },
   { href: '/coaching', label: 'Coaching' },
-  { href: '/video-library', label: 'Videos' },
   { href: '/about', label: 'About' },
 ];
 
@@ -47,7 +48,7 @@ export default function Header() {
             className="h-auto w-14 transition-transform duration-300 group-hover:-translate-y-0.5 md:w-16"
             priority
           />
-          <span className="font-display text-2xl leading-none md:text-[1.7rem]">
+          <span className="font-brand text-2xl leading-none md:text-[1.7rem]">
             LBM <span className="text-primary">Training</span>
           </span>
         </Link>
@@ -60,14 +61,14 @@ export default function Header() {
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  'group relative px-4 py-2 text-[0.8rem] font-medium uppercase tracking-[0.14em] transition-colors',
+                  'group relative px-3 py-2 text-sm font-medium transition-colors xl:px-4',
                   active ? 'text-foreground' : 'text-foreground/60 hover:text-foreground'
                 )}
               >
                 {link.label}
                 <span
                   className={cn(
-                    'absolute inset-x-4 -bottom-0.5 h-0.5 origin-left bg-primary transition-transform duration-300',
+                    'absolute inset-x-3 -bottom-0.5 xl:inset-x-4 h-0.5 origin-left bg-primary transition-transform duration-300',
                     active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                   )}
                 />
@@ -98,7 +99,7 @@ export default function Header() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="font-display border-b border-white/10 py-4 text-3xl text-foreground/90 hover:text-primary"
+                className="border-b border-white/10 py-4 text-xl font-medium text-foreground/90 hover:text-primary"
               >
                 {link.label}
               </Link>

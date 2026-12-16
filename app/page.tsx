@@ -9,6 +9,7 @@ import CourseGrid from '@/components/CourseGrid';
 import MembershipPerks from '@/components/MembershipPerks';
 import SectionHead from '@/components/SectionHead';
 import { skoolCourses } from '@/lib/site';
+import { freeWorkoutCount, lessons, memberWorkoutCount } from '@/lib/library';
 
 const disciplines = ['Calisthenics', 'Rings', 'Handstands', 'Weighted', 'Mobility', 'Hybrid', 'Breathwork', 'Nutrition', 'Hanging', 'Powerbuilding'];
 
@@ -22,9 +23,16 @@ const records = [
 const openCourses = skoolCourses.filter((c) => c.status === 'live' || c.status === 'weekly').length;
 const weeklyCourses = skoolCourses.filter((c) => c.status === 'weekly').length;
 
+const sections = [
+  { href: '/programs', name: 'Programs', verb: 'Follow', body: 'Structured paths for muscle-ups, mobility, hanging, hybrid strength and more.', count: `${openCourses} open` },
+  { href: '/workouts', name: 'Workout library', verb: 'Train', body: 'Full sessions to train along with, sorted by style. Free, plus member workouts.', count: `${freeWorkoutCount + memberWorkoutCount} workouts` },
+  { href: '/knowledge', name: 'Knowledge base', verb: 'Study', body: 'Technique breakdowns, progressions and tips. Understand why, then train it.', count: `${lessons.length} videos` },
+  { href: '/coaching', name: '1-on-1 coaching', verb: 'Personal', body: 'A program built for you in 3 phases, with video feedback and direct contact.', count: '€150 / phase' },
+];
+
 function TextLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <Link href={href} className="group inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.14em] text-foreground hover:text-primary">
+    <Link href={href} className="group inline-flex items-center gap-3 text-sm font-semibold text-foreground hover:text-primary">
       <span className="border-b border-primary pb-1">{children}</span>
       <ArrowRight className="size-4 text-primary transition-transform group-hover:translate-x-1" />
     </Link>
@@ -55,7 +63,7 @@ export default async function HomePage() {
           <p className="folio max-md:text-foreground/80!">
             <b>LBM</b> Community on Skool
           </p>
-          <h1 className="font-display mt-5 text-[clamp(4.2rem,12.5vw,11rem)] md:mt-8">
+          <h1 className="font-display mt-5 text-5xl md:text-7xl md:mt-8">
             Build a
             <br />
             <span className="text-primary">bulletproof</span>
@@ -71,7 +79,7 @@ export default async function HomePage() {
               <JoinButton size="lg" />
               <a
                 href="#membership"
-                className="inline-flex h-14 items-center justify-center border border-white/25 px-7 text-sm sm:h-16 font-semibold uppercase tracking-[0.14em] transition-colors hover:border-foreground"
+                className="inline-flex h-14 items-center justify-center border border-white/25 px-6 text-base font-semibold transition-colors hover:border-foreground"
               >
                 See what&apos;s inside
               </a>
@@ -88,7 +96,7 @@ export default async function HomePage() {
             <div key={l} className={`py-5 md:py-6 ${i ? 'border-l border-white/15 pl-4 md:pl-8' : ''}`}>
               <dt className="sr-only">{l}</dt>
               <dd className="flex flex-col gap-1 md:flex-row md:items-baseline md:gap-4">
-                <span className="font-display tabular text-4xl md:text-5xl">{v}</span>
+                <span className="font-display tabular text-2xl md:text-4xl">{v}</span>
                 <span className="text-xs uppercase tracking-[0.14em] text-muted-foreground">{l}</span>
               </dd>
             </div>
@@ -96,17 +104,44 @@ export default async function HomePage() {
         </dl>
       </section>
 
-      {/* ---------------- MARQUEE ---------------- */}
-      <div className="overflow-hidden border-b border-white/15 bg-primary py-3 text-black" aria-hidden>
-        <div className="animate-marquee flex w-max">
-          {[...disciplines, ...disciplines].map((d, i) => (
-            <span key={i} className="font-display flex items-center px-6 text-3xl md:text-4xl">
+      {/* ---------------- DISCIPLINES ---------------- */}
+      <div className="border-b border-white/15">
+        <ul className="mx-auto flex max-w-7xl flex-wrap gap-x-6 gap-y-2 px-5 py-5 text-sm text-muted-foreground md:px-8">
+          {disciplines.map((d) => (
+            <li key={d} className="flex items-center gap-2">
+              <span className="size-1.5 bg-primary" aria-hidden />
               {d}
-              <span className="ml-12 inline-block size-2 bg-black" />
-            </span>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
+
+      {/* ---------------- INDEX ---------------- */}
+      <section className="pt-20 md:pt-28">
+        <div className="mx-auto max-w-7xl px-5 md:px-8">
+          <p className="folio border-t border-white/15 pt-6">
+            <b>Index</b> Everything LBM, in one place
+          </p>
+          <ol className="mt-6">
+            {sections.map((s, i) => (
+              <li key={s.href}>
+                <Link
+                  href={s.href}
+                  className="group grid grid-cols-[3rem_1fr_auto] items-baseline gap-x-4 gap-y-2 border-b border-white/15 py-6 md:grid-cols-12 md:gap-x-8 md:py-8"
+                >
+                  <span className="tabular text-sm font-semibold text-primary md:col-span-1">/{String(i + 1).padStart(2, '0')}</span>
+                  <span className="font-display text-3xl transition-colors group-hover:text-primary md:col-span-5 md:text-5xl">{s.name}</span>
+                  <ArrowRight className="size-6 self-center text-primary transition-transform group-hover:translate-x-1 md:order-last md:col-span-1 md:justify-self-end" />
+                  <span className="col-span-3 col-start-2 text-muted-foreground md:col-span-3 md:col-start-auto">{s.body}</span>
+                  <span className="col-span-3 col-start-2 text-xs font-semibold uppercase tracking-[0.14em] text-foreground/70 md:col-span-2 md:col-start-auto md:text-right">
+                    <span className="text-primary">{s.verb}</span> · {s.count}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
 
       {/* ---------------- 01 MEMBERSHIP ---------------- */}
       <section id="membership" className="scroll-mt-16 pt-20 md:pt-28">
@@ -131,7 +166,7 @@ export default async function HomePage() {
                 <b>Flagship</b> Program
               </p>
               <div className="mt-10 flex items-end gap-4">
-                <span className="font-display tabular text-[11rem] leading-[0.75] text-primary md:text-[15rem]">4</span>
+                <span className="font-display tabular text-7xl leading-none text-primary md:text-8xl">4</span>
                 <span className="pb-2 text-sm uppercase tracking-[0.14em] text-muted-foreground">
                   phases
                   <br />
@@ -140,7 +175,7 @@ export default async function HomePage() {
               </div>
             </div>
             <div className="p-6 md:col-span-7 md:p-10">
-              <h3 className="font-display text-5xl md:text-7xl">Ring muscle-up mastery</h3>
+              <h3 className="font-display text-3xl md:text-5xl">Ring muscle-up mastery</h3>
               <p className="mt-5 max-w-xl text-lg text-foreground/75">
                 The complete method from beginner to muscle-up mastery, simply explained and all on video. Also
                 for anyone who wants to get stronger on the rings.
@@ -163,7 +198,7 @@ export default async function HomePage() {
           </div>
 
           <div className="mt-24 flex flex-wrap items-end justify-between gap-6">
-            <h3 className="font-display text-5xl md:text-6xl">Inside the classroom</h3>
+            <h3 className="font-display text-3xl md:text-4xl">Inside the classroom</h3>
             <TextLink href="/membership">All {skoolCourses.length} courses</TextLink>
           </div>
           <div className="mt-8">
@@ -201,8 +236,8 @@ export default async function HomePage() {
               <div key={r.label} className="border-b border-r border-white/15 p-6 md:p-8">
                 <dt className="sr-only">{r.label}</dt>
                 <dd>
-                  <span className="font-display tabular text-7xl md:text-8xl">{r.value}</span>
-                  <span className="ml-2 text-sm font-semibold uppercase tracking-[0.14em] text-primary">{r.unit}</span>
+                  <span className="font-display tabular text-5xl md:text-5xl">{r.value}</span>
+                  <span className="ml-2 text-sm font-semibold text-primary">{r.unit}</span>
                   <p className="mt-6 text-sm text-muted-foreground">{r.label}</p>
                 </dd>
               </div>
@@ -247,61 +282,51 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* ---------------- 04 MORE ---------------- */}
+      {/* ---------------- 04 COACHING ---------------- */}
       <section className="py-24 md:py-32">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <p className="folio border-t border-white/15 pt-6">
-            <b>04</b> More from LBM
+            <b>04</b> 1-on-1 coaching
           </p>
-          <div className="mt-10 grid border-l border-t border-white/15 md:grid-cols-2">
-            {[
-              {
-                href: '/coaching',
-                title: '1-on-1 coaching',
-                body: 'A 3-month program built around your goals, with video feedback and direct contact with LBM.',
-                meta: '€150 per phase',
-              },
-              {
-                href: '/video-library',
-                title: 'Video library',
-                body: 'Free tutorials and training sessions: weighted dips, handstands, rings, mobility and more.',
-                meta: 'Free on YouTube',
-              },
-            ].map((c) => (
-              <Link
-                key={c.href}
-                href={c.href}
-                className="group relative border-b border-r border-white/15 p-6 transition-colors hover:bg-white/[0.03] md:p-10"
-              >
-                <span className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-primary transition-transform duration-300 group-hover:scale-x-100" />
-                <h3 className="font-display text-5xl md:text-6xl">{c.title}</h3>
-                <p className="mt-4 max-w-md text-muted-foreground">{c.body}</p>
-                <div className="mt-10 flex items-center justify-between">
-                  <span className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">{c.meta}</span>
-                  <ArrowRight className="size-5 transition-transform group-hover:translate-x-1" />
-                </div>
-              </Link>
-            ))}
-          </div>
+          <Link
+            href="/coaching"
+            className="group relative mt-10 grid border border-white/15 transition-colors hover:border-primary md:grid-cols-12"
+          >
+            <div className="p-6 md:col-span-8 md:p-12">
+              <h3 className="font-display text-4xl md:text-5xl">
+                Coached by <span className="text-primary">LBM.</span>
+              </h3>
+              <p className="mt-6 max-w-xl text-lg text-muted-foreground">
+                A program built around your goals, level and schedule, in 3 phases of 4 weeks. Technique checks on
+                video, progress reviews and direct contact with LBM.
+              </p>
+            </div>
+            <div className="flex flex-col justify-between gap-10 border-t border-white/15 p-6 md:col-span-4 md:border-l md:border-t-0 md:p-12">
+              <p>
+                <span className="font-display tabular text-6xl text-primary">€150</span>
+                <span className="mt-2 block text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">per phase</span>
+              </p>
+              <span className="inline-flex items-center gap-3 text-sm font-semibold">
+                <span className="border-b border-primary pb-1">See how it works</span>
+                <ArrowRight className="size-4 text-primary transition-transform group-hover:translate-x-1" />
+              </span>
+            </div>
+          </Link>
         </div>
       </section>
 
       {/* ---------------- FINAL CTA ---------------- */}
-      <section className="relative overflow-hidden bg-primary text-black">
-        <div className="relative mx-auto grid max-w-7xl gap-10 px-5 py-20 md:grid-cols-12 md:px-8 md:py-28">
-          <h2 className="font-display text-[clamp(4rem,12vw,11rem)] md:col-span-12">
-            Stop training
-            <br />
-            alone.
+      <section className="border-t border-white/15 bg-card">
+        <div className="mx-auto grid max-w-7xl gap-8 px-5 py-20 md:grid-cols-12 md:items-end md:px-8 md:py-24">
+          <h2 className="font-display text-4xl md:col-span-12 md:text-5xl">
+            Stop training <span className="text-primary">alone.</span>
           </h2>
-          <p className="max-w-md text-lg font-medium text-black/80 md:col-span-5">
+          <p className="max-w-md text-lg text-muted-foreground md:col-span-5">
             Join the LittleBeastM community on Skool: every program, weekly updates and people who keep you
             consistent.
           </p>
           <div className="flex items-end md:col-span-7 md:justify-end">
-            <JoinButton size="lg" variant="ink">
-              Join the community
-            </JoinButton>
+            <JoinButton size="lg">Join the community</JoinButton>
           </div>
         </div>
       </section>

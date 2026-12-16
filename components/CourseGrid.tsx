@@ -21,7 +21,7 @@ export default function CourseGrid({ limit }: CourseGridProps) {
             <div className="flex items-start justify-between gap-4">
               <span
                 className={cn(
-                  'font-display tabular text-6xl transition-colors duration-200',
+                  'font-display tabular text-4xl transition-colors duration-200',
                   open ? 'text-outline-accent group-hover:text-primary' : 'text-outline'
                 )}
               >
