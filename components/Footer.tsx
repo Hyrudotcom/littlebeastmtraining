@@ -26,8 +26,9 @@ const columns = [
   {
     title: 'Learn',
     links: [
-      { href: '/programs', label: 'E-book programs' },
-      { href: '/video-library', label: 'Video library' },
+      { href: '/programs', label: 'Programs' },
+      { href: '/workouts', label: 'Workout library' },
+      { href: '/knowledge', label: 'Knowledge base' },
       { href: '/about', label: 'About LBM' },
     ],
   },

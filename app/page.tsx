@@ -9,6 +9,7 @@ import CourseGrid from '@/components/CourseGrid';
 import MembershipPerks from '@/components/MembershipPerks';
 import SectionHead from '@/components/SectionHead';
 import { skoolCourses } from '@/lib/site';
+import { freeWorkoutCount, lessons, memberWorkoutCount } from '@/lib/library';
 
 const disciplines = ['Calisthenics', 'Rings', 'Handstands', 'Weighted', 'Mobility', 'Hybrid', 'Breathwork', 'Nutrition', 'Hanging', 'Powerbuilding'];
 
@@ -21,6 +22,13 @@ const records = [
 
 const openCourses = skoolCourses.filter((c) => c.status === 'live' || c.status === 'weekly').length;
 const weeklyCourses = skoolCourses.filter((c) => c.status === 'weekly').length;
+
+const sections = [
+  { href: '/programs', name: 'Programs', verb: 'Follow', body: 'Structured paths for muscle-ups, mobility, hanging, hybrid strength and more.', count: `${openCourses} open` },
+  { href: '/workouts', name: 'Workout library', verb: 'Train', body: 'Full sessions to train along with, sorted by style. Free, plus member workouts.', count: `${freeWorkoutCount + memberWorkoutCount} workouts` },
+  { href: '/knowledge', name: 'Knowledge base', verb: 'Study', body: 'Technique breakdowns, progressions and tips. Understand why, then train it.', count: `${lessons.length} videos` },
+  { href: '/coaching', name: '1-on-1 coaching', verb: 'Personal', body: 'A program built for you in 3 phases, with video feedback and direct contact.', count: '€150 / phase' },
+];
 
 function TextLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
@@ -107,6 +115,33 @@ export default async function HomePage() {
           ))}
         </div>
       </div>
+
+      {/* ---------------- INDEX ---------------- */}
+      <section className="pt-20 md:pt-28">
+        <div className="mx-auto max-w-7xl px-5 md:px-8">
+          <p className="folio border-t border-white/15 pt-6">
+            <b>Index</b> Everything LBM, in one place
+          </p>
+          <ol className="mt-6">
+            {sections.map((s, i) => (
+              <li key={s.href}>
+                <Link
+                  href={s.href}
+                  className="group grid grid-cols-[3rem_1fr_auto] items-baseline gap-x-4 gap-y-2 border-b border-white/15 py-6 md:grid-cols-12 md:gap-x-8 md:py-8"
+                >
+                  <span className="tabular text-sm font-semibold text-primary md:col-span-1">/{String(i + 1).padStart(2, '0')}</span>
+                  <span className="font-display text-5xl transition-colors group-hover:text-primary md:col-span-5 md:text-7xl">{s.name}</span>
+                  <ArrowRight className="size-6 self-center text-primary transition-transform group-hover:translate-x-1 md:order-last md:col-span-1 md:justify-self-end" />
+                  <span className="col-span-3 col-start-2 text-muted-foreground md:col-span-3 md:col-start-auto">{s.body}</span>
+                  <span className="col-span-3 col-start-2 text-xs font-semibold uppercase tracking-[0.14em] text-foreground/70 md:col-span-2 md:col-start-auto md:text-right">
+                    <span className="text-primary">{s.verb}</span> · {s.count}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
 
       {/* ---------------- 01 MEMBERSHIP ---------------- */}
       <section id="membership" className="scroll-mt-16 pt-20 md:pt-28">
@@ -247,42 +282,36 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* ---------------- 04 MORE ---------------- */}
+      {/* ---------------- 04 COACHING ---------------- */}
       <section className="py-24 md:py-32">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <p className="folio border-t border-white/15 pt-6">
-            <b>04</b> More from LBM
+            <b>04</b> 1-on-1 coaching
           </p>
-          <div className="mt-10 grid border-l border-t border-white/15 md:grid-cols-2">
-            {[
-              {
-                href: '/coaching',
-                title: '1-on-1 coaching',
-                body: 'A 3-month program built around your goals, with video feedback and direct contact with LBM.',
-                meta: '€150 per phase',
-              },
-              {
-                href: '/video-library',
-                title: 'Video library',
-                body: 'Free tutorials and training sessions: weighted dips, handstands, rings, mobility and more.',
-                meta: 'Free on YouTube',
-              },
-            ].map((c) => (
-              <Link
-                key={c.href}
-                href={c.href}
-                className="group relative border-b border-r border-white/15 p-6 transition-colors hover:bg-white/[0.03] md:p-10"
-              >
-                <span className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-primary transition-transform duration-300 group-hover:scale-x-100" />
-                <h3 className="font-display text-5xl md:text-6xl">{c.title}</h3>
-                <p className="mt-4 max-w-md text-muted-foreground">{c.body}</p>
-                <div className="mt-10 flex items-center justify-between">
-                  <span className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">{c.meta}</span>
-                  <ArrowRight className="size-5 transition-transform group-hover:translate-x-1" />
-                </div>
-              </Link>
-            ))}
-          </div>
+          <Link
+            href="/coaching"
+            className="group relative mt-10 grid border border-white/15 transition-colors hover:border-primary md:grid-cols-12"
+          >
+            <div className="p-6 md:col-span-8 md:p-12">
+              <h3 className="font-display text-6xl md:text-8xl">
+                Coached by <span className="text-primary">LBM.</span>
+              </h3>
+              <p className="mt-6 max-w-xl text-lg text-muted-foreground">
+                A program built around your goals, level and schedule, in 3 phases of 4 weeks. Technique checks on
+                video, progress reviews and direct contact with LBM.
+              </p>
+            </div>
+            <div className="flex flex-col justify-between gap-10 border-t border-white/15 p-6 md:col-span-4 md:border-l md:border-t-0 md:p-12">
+              <p>
+                <span className="font-display tabular text-8xl text-primary">€150</span>
+                <span className="mt-2 block text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">per phase</span>
+              </p>
+              <span className="inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.14em]">
+                <span className="border-b border-primary pb-1">See how it works</span>
+                <ArrowRight className="size-4 text-primary transition-transform group-hover:translate-x-1" />
+              </span>
+            </div>
+          </Link>
         </div>
       </section>
 

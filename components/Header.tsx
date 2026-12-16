@@ -11,8 +11,9 @@ import { cn } from '@/lib/utils';
 const navLinks = [
   { href: '/membership', label: 'Membership' },
   { href: '/programs', label: 'Programs' },
+  { href: '/workouts', label: 'Workouts' },
+  { href: '/knowledge', label: 'Knowledge' },
   { href: '/coaching', label: 'Coaching' },
-  { href: '/video-library', label: 'Videos' },
   { href: '/about', label: 'About' },
 ];
 
@@ -60,14 +61,14 @@ export default function Header() {
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  'group relative px-4 py-2 text-[0.8rem] font-medium uppercase tracking-[0.14em] transition-colors',
+                  'group relative px-3 py-2 text-[0.78rem] xl:px-4 font-medium uppercase tracking-[0.14em] transition-colors',
                   active ? 'text-foreground' : 'text-foreground/60 hover:text-foreground'
                 )}
               >
                 {link.label}
                 <span
                   className={cn(
-                    'absolute inset-x-4 -bottom-0.5 h-0.5 origin-left bg-primary transition-transform duration-300',
+                    'absolute inset-x-3 -bottom-0.5 xl:inset-x-4 h-0.5 origin-left bg-primary transition-transform duration-300',
                     active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                   )}
                 />
