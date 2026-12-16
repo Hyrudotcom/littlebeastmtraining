@@ -23,7 +23,7 @@ function ApplyButton({ className = '' }: { className?: string }) {
   return (
     <a
       href={APPLY_HREF}
-      className={`group inline-flex h-16 items-center justify-between gap-6 bg-primary pl-7 pr-5 text-sm font-semibold uppercase tracking-[0.14em] text-black transition-colors hover:bg-foreground ${className}`}
+      className={`group inline-flex h-14 items-center justify-between gap-4 bg-primary pl-6 pr-5 text-base font-semibold text-black transition-colors hover:bg-foreground ${className}`}
     >
       Apply for coaching
       <Mail className="size-4" aria-hidden />
@@ -128,7 +128,7 @@ export default function CoachingPage() {
           <p className="folio">
             <b>Coaching</b> 1-on-1 online coaching
           </p>
-          <h1 className="font-display mt-8 max-w-4xl text-6xl md:text-[8.5rem]">
+          <h1 className="font-display mt-8 max-w-4xl text-4xl md:text-6xl">
             Build a body <span className="text-primary">without weak links.</span>
           </h1>
           <ul className="mt-10 flex flex-wrap border-l border-t border-white/15 md:max-w-3xl">
@@ -158,7 +158,7 @@ export default function CoachingPage() {
         <ol className="mt-14 grid border-l border-t border-white/15 md:grid-cols-3">
           {problems.map((p, i) => (
             <li key={p} className="border-b border-r border-white/15 p-6 md:p-10">
-              <span className="font-display tabular text-6xl text-outline-accent">{String(i + 1).padStart(2, '0')}</span>
+              <span className="font-display tabular text-4xl text-outline-accent">{String(i + 1).padStart(2, '0')}</span>
               <p className="mt-8 text-lg leading-relaxed text-foreground/85">{p}</p>
             </li>
           ))}
@@ -181,7 +181,7 @@ export default function CoachingPage() {
           {goals.map((g) => (
             <li key={g} className="flex items-center gap-4 border-b border-r border-white/15 p-5 md:p-6">
               <span className="size-2 shrink-0 bg-primary" />
-              <span className="font-display text-2xl md:text-4xl">{g}</span>
+              <span className="font-display text-2xl md:text-3xl">{g}</span>
             </li>
           ))}
         </ul>
@@ -203,8 +203,8 @@ export default function CoachingPage() {
         <ol className="mt-14 border-t border-white/15">
           {steps.map((s, i) => (
             <li key={s.title} className="grid gap-4 border-b border-white/15 py-8 md:grid-cols-12 md:gap-8 md:py-10">
-              <span className="font-display tabular text-7xl text-primary md:col-span-2">{String(i + 1).padStart(2, '0')}</span>
-              <h3 className="font-display text-4xl md:col-span-4 md:text-5xl">{s.title}</h3>
+              <span className="font-display tabular text-5xl text-primary md:col-span-2">{String(i + 1).padStart(2, '0')}</span>
+              <h3 className="font-display text-2xl md:col-span-4 md:text-4xl">{s.title}</h3>
               <p className="text-lg leading-relaxed text-muted-foreground md:col-span-6">{s.body}</p>
             </li>
           ))}
@@ -238,7 +238,7 @@ export default function CoachingPage() {
             <p className="folio">
               <b>05</b> Your coach
             </p>
-            <h2 className="font-display mt-8 text-5xl md:text-7xl">Work directly with LBM.</h2>
+            <h2 className="font-display mt-8 text-3xl md:text-5xl">Work directly with LBM.</h2>
             <div className="mt-6 space-y-4 text-lg leading-relaxed text-muted-foreground">
               <p>
                 First international and youngest member of The Bar-Barians at 17. 90 kg weighted pull-ups, 110 kg dips
@@ -249,7 +249,7 @@ export default function CoachingPage() {
                 mobility, so no weak links get left behind. Co-author of FitnessFAQs&apos; Bodyweight Evolution.
               </p>
             </div>
-            <Link href="/about" className="group mt-8 inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.14em] hover:text-primary">
+            <Link href="/about" className="group mt-8 inline-flex items-center gap-3 text-sm font-semibold hover:text-primary">
               <span className="border-b border-primary pb-1">Read the story</span>
               <ArrowRight className="size-4 text-primary transition-transform group-hover:translate-x-1" />
             </Link>
@@ -273,7 +273,7 @@ export default function CoachingPage() {
             <p className="folio">
               <b>Price</b> Per phase
             </p>
-            <p className="font-display tabular mt-6 text-9xl text-primary">€150</p>
+            <p className="font-display tabular mt-6 text-7xl text-primary">€150</p>
             <p className="mt-2 text-foreground">Per 4-week phase of coaching, programming and support</p>
             <div className="mt-6 border-t border-white/15 pt-6 text-muted-foreground">
               All 3 phases: <span className="font-semibold text-foreground">€450</span>
@@ -292,7 +292,7 @@ export default function CoachingPage() {
             <details key={f.q} className="group border-b border-white/15">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-xl font-semibold md:text-2xl [&::-webkit-details-marker]:hidden">
                 {f.q}
-                <span className="font-display text-3xl text-primary transition-transform group-open:rotate-45">+</span>
+                <span className="font-display text-2xl text-primary transition-transform group-open:rotate-45">+</span>
               </summary>
               <p className="max-w-3xl pb-8 text-lg leading-relaxed text-muted-foreground">{f.a}</p>
             </details>
@@ -301,7 +301,7 @@ export default function CoachingPage() {
 
         <div className="mt-16 flex flex-col items-start justify-between gap-6 border border-white/15 p-6 md:flex-row md:items-center md:p-10">
           <div>
-            <h2 className="font-display text-5xl">Not ready for 1-on-1?</h2>
+            <h2 className="font-display text-3xl">Not ready for 1-on-1?</h2>
             <p className="mt-2 max-w-xl text-muted-foreground">
               Start in the LBM community on Skool with every program, and get your questions answered there.
             </p>

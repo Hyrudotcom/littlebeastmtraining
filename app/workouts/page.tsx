@@ -28,11 +28,11 @@ export default function WorkoutsPage() {
         <dl className="mt-12 flex flex-wrap gap-x-12 gap-y-6 border-t border-white/15 pt-6">
           <div>
             <dt className="text-xs uppercase tracking-[0.14em] text-muted-foreground">Free to watch</dt>
-            <dd className="font-display tabular mt-2 text-5xl">{freeWorkoutCount}</dd>
+            <dd className="font-display tabular mt-2 text-3xl">{freeWorkoutCount}</dd>
           </div>
           <div>
             <dt className="text-xs uppercase tracking-[0.14em] text-muted-foreground">Member workouts</dt>
-            <dd className="font-display tabular mt-2 text-5xl text-primary">{memberWorkoutCount}</dd>
+            <dd className="font-display tabular mt-2 text-3xl text-primary">{memberWorkoutCount}</dd>
           </div>
         </dl>
       </PageHero>
@@ -44,7 +44,7 @@ export default function WorkoutsPage() {
       <section className="mx-auto max-w-7xl px-5 pb-24 md:px-8">
         <div className="flex flex-col items-start justify-between gap-6 border border-primary p-6 md:flex-row md:items-center md:p-10">
           <div>
-            <h2 className="font-display text-5xl">Single sessions are a start.</h2>
+            <h2 className="font-display text-3xl">Single sessions are a start.</h2>
             <p className="mt-2 max-w-xl text-muted-foreground">
               Members follow structured programs in phases, with every exercise on video and direct answers from LBM
               in the community.

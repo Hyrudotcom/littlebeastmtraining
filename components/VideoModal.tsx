@@ -35,7 +35,7 @@ export default function VideoModal({ video, onClose }: VideoModalProps) {
     >
       <div className="w-full max-w-5xl border border-white/15 bg-background" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between gap-4 border-b border-white/15 py-3 pl-5 pr-3">
-          <h2 className="truncate text-sm font-semibold uppercase tracking-[0.14em]">{video.title}</h2>
+          <h2 className="truncate text-sm font-semibold">{video.title}</h2>
           <button
             type="button"
             onClick={onClose}
@@ -63,7 +63,7 @@ export default function VideoModal({ video, onClose }: VideoModalProps) {
               href={`https://www.youtube.com/watch?v=${video.youtubeId}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden items-center gap-1 text-xs font-semibold uppercase tracking-[0.14em] text-foreground/60 hover:text-primary md:inline-flex"
+              className="hidden items-center gap-1 text-sm font-medium text-foreground/60 hover:text-primary md:inline-flex"
             >
               YouTube <ArrowUpRight className="size-3.5" />
             </a>

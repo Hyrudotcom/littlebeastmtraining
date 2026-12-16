@@ -33,7 +33,7 @@ export default function KnowledgePage() {
       <section className="mx-auto max-w-7xl px-5 pb-24 md:px-8">
         <div className="flex flex-col items-start justify-between gap-6 border border-white/15 p-6 md:flex-row md:items-center md:p-10">
           <div>
-            <h2 className="font-display text-5xl">Still stuck on something?</h2>
+            <h2 className="font-display text-3xl">Still stuck on something?</h2>
             <p className="mt-2 max-w-xl text-muted-foreground">
               Post your question or a video of your set in the community, and get an answer from LBM.
             </p>

@@ -113,10 +113,19 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Headings: Geist semibold, sentence case, tight but readable. */
 .font-display {
+  font-family: var(--font-geist-sans), "Helvetica Neue", Arial, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+/* Wordmark only: the condensed brand face. */
+.font-brand {
   font-family: var(--font-anton), "Helvetica Neue", Arial, sans-serif;
   font-weight: 400;
-  letter-spacing: 0;
   text-transform: uppercase;
   line-height: 0.9;
 }
@@ -127,12 +136,10 @@ html {
 
 /* Outline numerals used as folio markers */
 .text-outline {
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(244, 244, 243, 0.28);
+  color: rgba(244, 244, 243, 0.45);
 }
 .text-outline-accent {
-  color: transparent;
-  -webkit-text-stroke: 1px var(--primary);
+  color: var(--primary);
 }
 
 /* Section folio label: "01 — Membership" */
@@ -142,7 +149,7 @@ html {
   gap: 0.75rem;
   font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted-foreground);
 }

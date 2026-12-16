@@ -12,7 +12,7 @@ export default function SectionHead({ index, label, title, aside }: SectionHeadP
       <p className="folio col-span-4 md:col-span-12">
         <b>{index}</b> {label}
       </p>
-      <h2 className="font-display col-span-4 mt-10 text-6xl md:col-span-8 md:text-8xl">{title}</h2>
+      <h2 className="font-display col-span-4 mt-6 text-4xl md:col-span-8 md:text-5xl">{title}</h2>
       {aside && (
         <div className="col-span-4 mt-6 self-end text-lg leading-relaxed text-muted-foreground md:col-span-4 md:mt-10">
           {aside}

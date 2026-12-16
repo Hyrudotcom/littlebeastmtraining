@@ -62,7 +62,7 @@ export default function WorkoutLibrary() {
               aria-pressed={access === id}
               onClick={() => setAccess(id)}
               className={cn(
-                'h-10 px-4 text-xs font-semibold uppercase tracking-[0.14em] transition-colors',
+                'h-10 px-4 text-sm font-medium transition-colors',
                 access === id ? 'bg-foreground text-black' : 'text-foreground/60 hover:text-foreground'
               )}
             >

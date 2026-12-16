@@ -99,7 +99,7 @@ export default function AboutPage() {
           </p>
 
           {/* Quote */}
-          <p className="font-display border-l-4 border-primary py-2 pl-6 text-4xl text-foreground md:text-5xl">
+          <p className="font-display border-l-4 border-primary py-2 pl-6 text-2xl text-foreground md:text-4xl">
             Train smart. Stay consistent. Build a bulletproof body.
           </p>
           <JoinButton size="lg" />

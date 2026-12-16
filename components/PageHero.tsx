@@ -14,7 +14,7 @@ export default function PageHero({ eyebrow, index, title, intro, children }: Pag
         <p className="folio">
           {index && <b>{index}</b>} {eyebrow}
         </p>
-        <h1 className="font-display mt-8 max-w-5xl text-6xl md:text-[8.5rem]">{title}</h1>
+        <h1 className="font-display mt-8 max-w-5xl text-4xl md:text-6xl">{title}</h1>
         {intro && <p className="mt-8 max-w-2xl text-lg text-muted-foreground md:text-xl">{intro}</p>}
         {children}
       </div>

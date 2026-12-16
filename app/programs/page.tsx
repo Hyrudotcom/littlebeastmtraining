@@ -55,7 +55,7 @@ export default async function ProgramsPage() {
               <a href={SKOOL_URL} target="_blank" rel="noopener noreferrer" className="group block">
                 <div className="bg-grid relative flex aspect-[4/3] flex-col justify-between overflow-hidden border border-white/15 bg-card p-6 transition-colors group-hover:border-primary">
                   <p className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-primary">{c.tag}</p>
-                  <h3 className="font-display text-5xl transition-colors group-hover:text-primary">{c.title}</h3>
+                  <h3 className="font-display text-3xl transition-colors group-hover:text-primary">{c.title}</h3>
                 </div>
                 <div className="mt-4 flex items-baseline justify-between gap-4">
                   <p className="text-sm font-semibold">{structure[c.title] ?? courseStatusLabel[c.status]}</p>

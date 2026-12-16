@@ -21,7 +21,7 @@ export default function FilterBar<T extends string>({ label, options, value, onC
             aria-selected={active}
             onClick={() => onChange(o.id)}
             className={cn(
-              'relative shrink-0 px-4 py-4 text-xs font-semibold uppercase tracking-[0.14em] transition-colors md:px-5',
+              'relative shrink-0 px-4 py-4 text-sm font-medium transition-colors md:px-5',
               active ? 'text-foreground' : 'text-foreground/50 hover:text-foreground'
             )}
           >
