@@ -2,8 +2,6 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardFooter } from '@/components/ui/card';
 
 interface EbookCardProps {
   id: string;
@@ -46,35 +44,32 @@ export default function EbookCard({
   };
 
   return (
-    <Link href={`/ebook/${slug}`}>
-      <Card className="overflow-hidden border-border/50 hover:border-primary/50 bg-card/50 backdrop-blur-sm transition-all duration-300 flex flex-col cursor-pointer group">
-        <div className="relative aspect-[3/4] bg-background/50 overflow-hidden">
-          <Image
-            src={coverImage}
-            alt={title}
-            fill
-            className="object-cover transition-transform duration-300 group-hover:scale-105 opacity-90 group-hover:opacity-100"
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
-          />
-          {/* Gradient overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent" />
+    <Link
+      href={`/ebook/${slug}`}
+      className="group flex flex-col border border-white/15 bg-background transition-colors duration-200 hover:border-primary"
+    >
+      <div className="relative aspect-[3/4] overflow-hidden border-b border-white/15 bg-black">
+        <Image
+          src={coverImage}
+          alt={title}
+          fill
+          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          sizes="(max-width: 1024px) 50vw, 25vw"
+        />
+      </div>
+      <div className="flex flex-1 flex-col gap-5 p-4 md:p-5">
+        <div className="flex items-baseline justify-between gap-3">
+          <h3 className="line-clamp-2 font-semibold leading-snug md:text-lg">{title}</h3>
+          <span className="font-display tabular text-2xl text-primary">${formattedPrice.replace('.00', '')}</span>
         </div>
-        <CardContent className="p-5 flex flex-col flex-1">
-          <h3 className="text-base font-bold mb-2 group-hover:text-primary transition-colors line-clamp-2">{title}</h3>
-          <p className="text-2xl font-bold text-primary drop-shadow-[0_0_10px_rgba(255,107,53,0.4)]">
-            ${formattedPrice}
-          </p>
-        </CardContent>
-        <CardFooter className="p-5 pt-0">
-          <Button
-            onClick={handleBuyNow}
-            className="w-full font-semibold uppercase tracking-wide"
-            size="lg"
-          >
-            Buy Now
-          </Button>
-        </CardFooter>
-      </Card>
+        <button
+          type="button"
+          onClick={handleBuyNow}
+          className="mt-auto flex h-11 w-full items-center justify-center border border-white/25 text-xs font-semibold uppercase tracking-[0.14em] transition-colors hover:border-primary hover:bg-primary hover:text-black"
+        >
+          Buy now
+        </button>
+      </div>
     </Link>
   );
 }

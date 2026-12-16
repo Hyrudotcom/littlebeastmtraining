@@ -1,59 +1,310 @@
-import { prisma } from '@/lib/prisma';
+import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
+import { getSortedEbooks } from '@/lib/ebooks';
 import EbookCard from '@/components/EbookCard';
 import BundleCard from '@/components/BundleCard';
+import JoinButton from '@/components/JoinButton';
+import CourseGrid from '@/components/CourseGrid';
+import MembershipPerks from '@/components/MembershipPerks';
+import SectionHead from '@/components/SectionHead';
+import { skoolCourses } from '@/lib/site';
 
-// Custom order for ebooks
-const ebookOrder = [
-  'the-lbm-blueprint',
-  'elite-weighted-dips',
-  'handstand-press-program',
-  'lbm-nutrition',
+const disciplines = ['Calisthenics', 'Rings', 'Handstands', 'Weighted', 'Mobility', 'Hybrid', 'Breathwork', 'Nutrition', 'Hanging', 'Powerbuilding'];
+
+const records = [
+  { value: '90', unit: 'kg', label: 'Weighted pull-ups' },
+  { value: '110', unit: 'kg', label: 'Weighted dips for 3 reps' },
+  { value: '10', unit: 'reps', label: '90° push-ups in one set, at heavyweight' },
+  { value: '17', unit: 'yrs', label: 'Age joining The Bar-Barians, the first international member' },
 ];
 
-export default async function HomePage() {
-  const ebooks = await prisma.ebook.findMany();
+const openCourses = skoolCourses.filter((c) => c.status === 'live' || c.status === 'weekly').length;
+const weeklyCourses = skoolCourses.filter((c) => c.status === 'weekly').length;
 
-  // Sort ebooks by custom order
-  const sortedEbooks = ebooks.sort((a, b) => {
-    const aIndex = ebookOrder.indexOf(a.slug);
-    const bIndex = ebookOrder.indexOf(b.slug);
-    return (aIndex === -1 ? 999 : aIndex) - (bIndex === -1 ? 999 : bIndex);
-  });
+function TextLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <Link href={href} className="group inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.14em] text-foreground hover:text-primary">
+      <span className="border-b border-primary pb-1">{children}</span>
+      <ArrowRight className="size-4 text-primary transition-transform group-hover:translate-x-1" />
+    </Link>
+  );
+}
+
+export default async function HomePage() {
+  const ebooks = await getSortedEbooks();
 
   return (
-    <div className="container mx-auto px-4 py-12">
-      <div className="text-center py-12 md:py-20 mb-8">
-        <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold cursor-default group">
-          <span className="text-primary drop-shadow-[0_0_25px_rgba(255,107,53,0.6)] transition-all duration-300 group-hover:drop-shadow-[0_0_40px_rgba(255,107,53,1)]">Real</span> <span className="transition-all duration-300 group-hover:text-white">Programs.</span> <span className="text-primary drop-shadow-[0_0_25px_rgba(255,107,53,0.6)] transition-all duration-300 group-hover:drop-shadow-[0_0_40px_rgba(255,107,53,1)]">Real</span> <span className="transition-all duration-300 group-hover:text-white">Results.</span>
-        </h1>
+    <>
+      {/* ---------------- HERO ---------------- */}
+      <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden border-b border-white/15">
+        <div className="absolute inset-y-0 right-0 -z-10 w-full md:w-[58%]">
+          <Image
+            src="/images/lbm-hero.jpg"
+            alt="LittleBeastM"
+            fill
+            priority
+            sizes="(max-width: 768px) 100vw, 58vw"
+            className="object-cover object-[22%_10%] opacity-55 grayscale md:object-[50%_20%] md:opacity-100"
+          />
+          {/* legibility scrim, not decoration */}
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent md:bg-gradient-to-r md:from-background md:via-background/20 md:to-transparent" />
+        </div>
+
+        <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-5 pb-12 pt-32 md:px-8 md:pb-16">
+          <p className="folio">
+            <b>LBM</b> Community on Skool
+          </p>
+          <h1 className="font-display mt-8 text-[clamp(4.2rem,12.5vw,11rem)]">
+            Build a
+            <br />
+            <span className="text-primary">bulletproof</span>
+            <br />
+            body.
+          </h1>
+          <div className="mt-10 grid gap-8 md:grid-cols-12 md:gap-8">
+            <p className="max-w-xl text-lg leading-relaxed text-foreground/80 md:col-span-5 md:text-xl">
+              Muscle-ups, handstands, mobility, hybrid strength and nutrition. Every LittleBeastM program in one
+              membership, with a community that trains alongside you.
+            </p>
+            <div className="flex flex-col gap-3 sm:flex-row md:col-span-7 md:items-end md:justify-start">
+              <JoinButton size="lg" />
+              <a
+                href="#membership"
+                className="inline-flex h-16 items-center justify-center border border-white/25 px-7 text-sm font-semibold uppercase tracking-[0.14em] transition-colors hover:border-foreground"
+              >
+                See what&apos;s inside
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <dl className="relative mx-auto grid w-full max-w-7xl grid-cols-3 border-t border-white/15 bg-background/70 px-5 md:px-8">
+          {[
+            [String(skoolCourses.length), 'Courses in the classroom'],
+            [String(openCourses), 'Open to members today'],
+            [String(weeklyCourses), 'Updated every week'],
+          ].map(([v, l], i) => (
+            <div key={l} className={`py-5 md:py-6 ${i ? 'border-l border-white/15 pl-4 md:pl-8' : ''}`}>
+              <dt className="sr-only">{l}</dt>
+              <dd className="flex flex-col gap-1 md:flex-row md:items-baseline md:gap-4">
+                <span className="font-display tabular text-4xl md:text-5xl">{v}</span>
+                <span className="text-xs uppercase tracking-[0.14em] text-muted-foreground">{l}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {/* ---------------- MARQUEE ---------------- */}
+      <div className="overflow-hidden border-b border-white/15 bg-primary py-3 text-black" aria-hidden>
+        <div className="animate-marquee flex w-max">
+          {[...disciplines, ...disciplines].map((d, i) => (
+            <span key={i} className="font-display flex items-center px-6 text-3xl md:text-4xl">
+              {d}
+              <span className="ml-12 inline-block size-2 bg-black" />
+            </span>
+          ))}
+        </div>
       </div>
 
-      {sortedEbooks.length === 0 ? (
-        <p className="text-center text-muted-foreground">
-          No ebooks available at the moment. Check back soon!
-        </p>
-      ) : (
-        <>
-          {/* Ebooks Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-10 max-w-4xl mx-auto">
-            {sortedEbooks.map((ebook) => (
-              <EbookCard
-                key={ebook.id}
-                id={ebook.id}
-                title={ebook.title}
-                price={ebook.price}
-                coverImage={ebook.coverImage}
-                slug={ebook.slug}
-              />
-            ))}
+      {/* ---------------- 01 MEMBERSHIP ---------------- */}
+      <section id="membership" className="scroll-mt-16 pt-20 md:pt-28">
+        <div className="mx-auto max-w-7xl px-5 md:px-8">
+          <SectionHead
+            index="01"
+            label="Membership"
+            title={
+              <>
+                Everything I know.
+                <br />
+                <span className="text-outline">One membership.</span>
+              </>
+            }
+            aside="The Skool community is the home of LBM training. New programs and updates land there first, and you train with direct access to LBM and the other members."
+          />
+
+          {/* Flagship */}
+          <div className="mt-16 grid border border-white/15 md:grid-cols-12">
+            <div className="flex flex-col justify-between border-b border-white/15 p-6 md:col-span-5 md:border-b-0 md:border-r md:p-10">
+              <p className="folio">
+                <b>Flagship</b> Program
+              </p>
+              <div className="mt-10 flex items-end gap-4">
+                <span className="font-display tabular text-[11rem] leading-[0.75] text-primary md:text-[15rem]">4</span>
+                <span className="pb-2 text-sm uppercase tracking-[0.14em] text-muted-foreground">
+                  phases
+                  <br />
+                  3–5 weeks each
+                </span>
+              </div>
+            </div>
+            <div className="p-6 md:col-span-7 md:p-10">
+              <h3 className="font-display text-5xl md:text-7xl">Ring muscle-up mastery</h3>
+              <p className="mt-5 max-w-xl text-lg text-foreground/75">
+                The complete method from beginner to muscle-up mastery, simply explained and all on video. Also
+                for anyone who wants to get stronger on the rings.
+              </p>
+              <ul className="mt-8 border-t border-white/15">
+                {['Full training program in 4 phases', 'Complete exercise library on video', 'Included with the membership'].map(
+                  (item, i) => (
+                    <li key={item} className="flex items-baseline gap-5 border-b border-white/15 py-4">
+                      <span className="tabular text-xs font-semibold text-primary">0{i + 1}</span>
+                      <span className="font-medium">{item}</span>
+                    </li>
+                  )
+                )}
+              </ul>
+            </div>
           </div>
 
-          {/* Bundle Section - Bottom */}
-          <div className="max-w-4xl mx-auto mt-16">
-            <BundleCard />
+          <div className="mt-8">
+            <MembershipPerks />
           </div>
-        </>
+
+          <div className="mt-24 flex flex-wrap items-end justify-between gap-6">
+            <h3 className="font-display text-5xl md:text-6xl">Inside the classroom</h3>
+            <TextLink href="/membership">All {skoolCourses.length} courses</TextLink>
+          </div>
+          <div className="mt-8">
+            <CourseGrid limit={6} />
+          </div>
+          <div className="mt-10">
+            <JoinButton size="lg">Join LBM on Skool</JoinButton>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------------- 02 COACH ---------------- */}
+      <section className="pt-24 md:pt-32">
+        <div className="mx-auto max-w-7xl px-5 md:px-8">
+          <SectionHead
+            index="02"
+            label="Your coach"
+            title={
+              <>
+                Learn from the <span className="text-primary">Sensei.</span>
+              </>
+            }
+            aside={
+              <>
+                Pure calisthenics roots, now hybrid: calisthenics, weightlifting, handbalancing, conditioning and
+                mobility, so no weak links get left behind. Co-author of FitnessFAQs&apos; Bodyweight Evolution.
+                <span className="mt-6 block">
+                  <TextLink href="/about">Read the story</TextLink>
+                </span>
+              </>
+            }
+          />
+          <dl className="mt-16 grid grid-cols-2 border-l border-t border-white/15 md:grid-cols-4">
+            {records.map((r) => (
+              <div key={r.label} className="border-b border-r border-white/15 p-6 md:p-8">
+                <dt className="sr-only">{r.label}</dt>
+                <dd>
+                  <span className="font-display tabular text-7xl md:text-8xl">{r.value}</span>
+                  <span className="ml-2 text-sm font-semibold uppercase tracking-[0.14em] text-primary">{r.unit}</span>
+                  <p className="mt-6 text-sm text-muted-foreground">{r.label}</p>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* ---------------- 03 E-BOOKS ---------------- */}
+      {ebooks.length > 0 && (
+        <section className="pt-24 md:pt-32">
+          <div className="mx-auto max-w-7xl px-5 md:px-8">
+            <SectionHead
+              index="03"
+              label="E-books"
+              title="Prefer one program?"
+              aside={
+                <>
+                  Buy a single program and keep it. The PDF download link arrives by email after checkout.
+                  <span className="mt-6 block">
+                    <TextLink href="/programs">All programs</TextLink>
+                  </span>
+                </>
+              }
+            />
+            <div className="mt-16 grid grid-cols-2 gap-4 md:gap-8 lg:grid-cols-4">
+              {ebooks.map((ebook) => (
+                <EbookCard
+                  key={ebook.id}
+                  id={ebook.id}
+                  title={ebook.title}
+                  price={ebook.price}
+                  coverImage={ebook.coverImage}
+                  slug={ebook.slug}
+                />
+              ))}
+            </div>
+            <div className="mt-8">
+              <BundleCard />
+            </div>
+          </div>
+        </section>
       )}
-    </div>
+
+      {/* ---------------- 04 MORE ---------------- */}
+      <section className="py-24 md:py-32">
+        <div className="mx-auto max-w-7xl px-5 md:px-8">
+          <p className="folio border-t border-white/15 pt-6">
+            <b>04</b> More from LBM
+          </p>
+          <div className="mt-10 grid border-l border-t border-white/15 md:grid-cols-2">
+            {[
+              {
+                href: '/coaching',
+                title: '1-on-1 coaching',
+                body: 'A 3-month program built around your goals, with video feedback and direct contact with LBM.',
+                meta: '€150 per phase',
+              },
+              {
+                href: '/video-library',
+                title: 'Video library',
+                body: 'Free tutorials and training sessions: weighted dips, handstands, rings, mobility and more.',
+                meta: 'Free on YouTube',
+              },
+            ].map((c) => (
+              <Link
+                key={c.href}
+                href={c.href}
+                className="group relative border-b border-r border-white/15 p-6 transition-colors hover:bg-white/[0.03] md:p-10"
+              >
+                <span className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-primary transition-transform duration-300 group-hover:scale-x-100" />
+                <h3 className="font-display text-5xl md:text-6xl">{c.title}</h3>
+                <p className="mt-4 max-w-md text-muted-foreground">{c.body}</p>
+                <div className="mt-10 flex items-center justify-between">
+                  <span className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">{c.meta}</span>
+                  <ArrowRight className="size-5 transition-transform group-hover:translate-x-1" />
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------------- FINAL CTA ---------------- */}
+      <section className="relative overflow-hidden bg-primary text-black">
+        <div className="relative mx-auto grid max-w-7xl gap-10 px-5 py-20 md:grid-cols-12 md:px-8 md:py-28">
+          <h2 className="font-display text-[clamp(4rem,12vw,11rem)] md:col-span-12">
+            Stop training
+            <br />
+            alone.
+          </h2>
+          <p className="max-w-md text-lg font-medium text-black/80 md:col-span-5">
+            Join the LittleBeastM community on Skool: every program, weekly updates and people who keep you
+            consistent.
+          </p>
+          <div className="flex items-end md:col-span-7 md:justify-end">
+            <JoinButton size="lg" variant="ink">
+              Join the community
+            </JoinButton>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

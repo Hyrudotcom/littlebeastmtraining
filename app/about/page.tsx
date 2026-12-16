@@ -1,10 +1,26 @@
+import Image from 'next/image';
+import PageHero from '@/components/PageHero';
+import JoinButton from '@/components/JoinButton';
+
 export default function AboutPage() {
   return (
-    <div className="container mx-auto px-4 py-16 md:py-24">
-      <div className="max-w-3xl mx-auto">
-        <h1 className="text-4xl md:text-5xl font-bold mb-12 text-center">
-          About <span className="text-primary drop-shadow-[0_0_20px_rgba(255,107,53,0.7)]">LittleBeastM</span>
-        </h1>
+    <>
+    <PageHero
+      index="About" eyebrow="Coach and athlete"
+      title={
+        <>
+          Meet <span className="text-primary">LittleBeastM.</span>
+        </>
+      }
+      intro="Calisthenics coach, athlete and the man many call Sensei."
+    />
+    <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:px-8 md:py-24 lg:grid-cols-[1fr_1.4fr]">
+      <div className="lg:sticky lg:top-28 lg:self-start">
+        <div className="relative aspect-square overflow-hidden border border-white/15">
+          <Image src="/images/lbm-hero.jpg" alt="LittleBeastM" fill sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover grayscale" />
+        </div>
+      </div>
+      <div>
 
         <div className="space-y-8 text-lg text-muted-foreground leading-relaxed">
           <p>
@@ -15,8 +31,8 @@ export default function AboutPage() {
           </p>
 
           {/* Bar-Barians Section */}
-          <div className="bg-card border border-border rounded-xl p-6">
-            <h2 className="text-xl font-bold text-foreground mb-4">The Bar-Barians Legacy</h2>
+          <div className="border-l-2 border-primary py-2 pl-6">
+            <h2 className="text-2xl font-semibold text-foreground mb-4">The Bar-Barians Legacy</h2>
             <p>
               At just <span className="text-foreground font-semibold">17 years old</span>, LBM was the first international and youngest member to join{' '}
               <span className="text-primary font-semibold">The Bar-Barians</span>. To join, it was required to complete the Bar-Barian Requirements: <span className="text-foreground font-semibold">40 Dips, 20 Pull-ups, 50 Push-ups, and 5 Muscle-ups</span> — all in under 5 minutes!
@@ -42,8 +58,8 @@ export default function AboutPage() {
           </p>
 
           {/* FitnessFAQs Collaboration */}
-          <div className="bg-card border border-border rounded-xl p-6">
-            <h2 className="text-xl font-bold text-foreground mb-4">FitnessFAQs Collaboration</h2>
+          <div className="border-l-2 border-primary py-2 pl-6">
+            <h2 className="text-2xl font-semibold text-foreground mb-4">FitnessFAQs Collaboration</h2>
             <p>
               In the early days of FitnessFAQs, LBM co-authored the popular{' '}
               <span className="text-foreground font-semibold">12-week Bodyweight Evolution</span> program with Daniel Vadnal of FitnessFAQs — one of the first FitnessFAQs e-books that was very well received by many.
@@ -74,11 +90,13 @@ export default function AboutPage() {
           </p>
 
           {/* Quote */}
-          <p className="text-foreground font-medium text-xl border-l-4 border-primary pl-6 py-2">
+          <p className="font-display border-l-4 border-primary py-2 pl-6 text-4xl text-foreground md:text-5xl">
             Train smart. Stay consistent. Build a bulletproof body.
           </p>
+          <JoinButton size="lg" />
         </div>
       </div>
     </div>
+    </>
   );
 }

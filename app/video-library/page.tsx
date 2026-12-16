@@ -1,6 +1,8 @@
 import Link from 'next/link';
-import { Play } from 'lucide-react';
-
+import { ArrowUpRight, Play } from 'lucide-react';
+import PageHero from '@/components/PageHero';
+import JoinButton from '@/components/JoinButton';
+import { YOUTUBE_URL } from '@/lib/site';
 const categories = [
   {
     title: 'Calisthenics',
@@ -42,73 +44,57 @@ const categories = [
 
 export default function VideoLibraryPage() {
   return (
-    <div className="container mx-auto px-4 py-16 md:py-24">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-16">
-          <h1 className="text-4xl md:text-6xl font-bold mb-6">
-            <span className="text-primary drop-shadow-[0_0_25px_rgba(255,107,53,0.6)]">Video</span> Library
-          </h1>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            This video library is designed for every level of athlete. Learn from LittleBeastM&apos;s years of training experience in calisthenics, weighted training, and skill development.
-          </p>
-        </div>
-
-        {/* Categories Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {categories.map((category) => (
+    <>
+      <PageHero
+        index="Videos" eyebrow="Free video library"
+        title={
+          <>
+            Watch. Learn. <span className="text-primary">Train.</span>
+          </>
+        }
+        intro="Years of LittleBeastM training in calisthenics, weighted work and skills, sorted by topic. For every level."
+      />
+      <section className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24">
+        <div className="grid grid-cols-1 border-l border-t border-white/15 md:grid-cols-2 lg:grid-cols-3">
+          {categories.map((category, i) => (
             <Link
               key={category.slug}
               href={`/video-library/${category.slug}`}
-              className="group relative overflow-hidden rounded-2xl border border-border bg-card hover:border-primary transition-all duration-300"
+              className="group relative flex min-h-[20rem] flex-col justify-end overflow-hidden border-b border-r border-white/15 p-6 md:p-8"
             >
-              {/* Background Image */}
               <div
-                className="absolute inset-0 bg-cover bg-center opacity-30 group-hover:opacity-40 transition-opacity duration-300"
+                className="absolute inset-0 bg-cover bg-center opacity-25 grayscale transition-all duration-500 group-hover:scale-105 group-hover:opacity-40 group-hover:grayscale-0"
                 style={{ backgroundImage: `url(${category.image})` }}
               />
-
-              {/* Gradient Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
-
-              {/* Content */}
-              <div className="relative p-8 min-h-[200px] flex flex-col justify-end">
-                <div className="flex items-center gap-3 mb-2">
-                  <div className="p-2 rounded-full bg-primary/20 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300">
-                    <Play size={20} />
-                  </div>
-                  <h3 className="text-2xl font-bold group-hover:text-primary transition-colors duration-300">
-                    {category.title}
-                  </h3>
-                </div>
-                <p className="text-muted-foreground">
-                  {category.description}
-                </p>
-                <div className="mt-4 text-primary font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  View More →
-                </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-background/20" />
+              <span className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-primary transition-transform duration-300 group-hover:scale-x-100" />
+              <span className="font-display tabular absolute left-6 top-6 text-6xl text-outline md:left-8">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <div className="relative">
+                <span className="inline-flex size-12 items-center justify-center bg-primary text-black">
+                  <Play className="ml-0.5 size-5 fill-current" />
+                </span>
+                <h2 className="font-display mt-5 text-4xl">{category.title}</h2>
+                <p className="mt-2 text-muted-foreground">{category.description}</p>
               </div>
             </Link>
           ))}
         </div>
 
-        {/* Coming Soon Notice */}
-        <div className="mt-16 text-center">
-          <div className="inline-block px-6 py-3 bg-primary/10 border border-primary/30 rounded-full">
-            <p className="text-muted-foreground">
-              More videos coming soon! Follow on{' '}
-              <a
-                href="https://www.youtube.com/@littlebeastmtraining"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary hover:underline font-semibold"
-              >
-                YouTube
+        <div className="mt-16 flex flex-col items-start justify-between gap-6 border border-white/15 p-6 md:flex-row md:items-center md:p-10">
+          <div>
+            <h2 className="font-display text-5xl">Want full programs, not just clips?</h2>
+            <p className="mt-2 max-w-xl text-muted-foreground">
+              Members get structured, step-by-step courses with every exercise on video. Or follow along on{' '}
+              <a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">
+                YouTube <ArrowUpRight className="inline size-4" />
               </a>
-              {' '}for the latest content.
             </p>
           </div>
+          <JoinButton size="lg" />
         </div>
-      </div>
-    </div>
+      </section>
+    </>
   );
 }

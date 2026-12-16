@@ -1,7 +1,5 @@
 'use client';
 
-import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
 
 export default function BundleCard() {
   const handleBuyBundle = async () => {
@@ -26,38 +24,30 @@ export default function BundleCard() {
   };
 
   return (
-    <Card className="overflow-hidden border-primary/50 bg-gradient-to-r from-primary/15 via-primary/5 to-primary/15 hover:border-primary transition-all duration-300 relative">
-      {/* Glow effect */}
-      <div className="absolute inset-0 bg-primary/5 blur-xl" />
-
-      <div className="relative p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
-        {/* Left side - Info */}
-        <div className="flex-1 text-center md:text-left">
-          <div className="inline-block px-4 py-1 bg-primary/20 rounded-full text-primary text-sm font-semibold mb-4">
-            BEST VALUE
-          </div>
-          <h3 className="text-2xl md:text-3xl font-bold mb-2">Complete LBM Bundle</h3>
-          <p className="text-muted-foreground text-lg mb-4">
-            THE LBM BLUEPRINT + Elite Weighted Dips + Handstand Press + LBM Nutrition
-          </p>
-        </div>
-
-        {/* Right side - Price & Button */}
-        <div className="flex flex-col items-center gap-4 min-w-[250px]">
-          <div className="flex items-center gap-4">
-            <span className="text-2xl text-muted-foreground line-through">$86</span>
-            <span className="text-4xl md:text-5xl font-bold text-primary drop-shadow-[0_0_15px_rgba(255,107,53,0.6)]">$55</span>
-          </div>
-          <p className="text-sm text-muted-foreground mb-2">Save $31 on all 4 ebooks</p>
-          <Button
-            onClick={handleBuyBundle}
-            className="w-full font-bold uppercase tracking-wide text-lg py-6 px-12 shadow-[0_0_25px_rgba(255,107,53,0.4)] hover:shadow-[0_0_35px_rgba(255,107,53,0.6)]"
-            size="lg"
-          >
-            Get The Bundle
-          </Button>
-        </div>
+    <div className="grid border border-primary md:grid-cols-12">
+      <div className="p-6 md:col-span-8 md:p-10">
+        <p className="folio">
+          <b>Bundle</b> All 4 e-books
+        </p>
+        <h3 className="font-display mt-6 text-5xl md:text-6xl">The complete LBM bundle</h3>
+        <p className="mt-4 max-w-xl text-muted-foreground">
+          The LBM Blueprint, Elite Weighted Dips, Handstand Press Program and LBM Nutrition.
+        </p>
       </div>
-    </Card>
+      <div className="flex flex-col justify-between gap-6 border-t border-primary bg-primary p-6 text-black md:col-span-4 md:border-l md:border-t-0 md:p-10">
+        <div>
+          <p className="text-sm font-medium uppercase tracking-[0.16em] line-through opacity-60">$86</p>
+          <p className="font-display tabular text-8xl">$55</p>
+          <p className="mt-1 text-sm font-medium">You save $31</p>
+        </div>
+        <button
+          type="button"
+          onClick={handleBuyBundle}
+          className="flex h-14 w-full items-center justify-center bg-black text-sm font-semibold uppercase tracking-[0.14em] text-foreground transition-colors hover:bg-foreground hover:text-black"
+        >
+          Get the bundle
+        </button>
+      </div>
+    </div>
   );
 }

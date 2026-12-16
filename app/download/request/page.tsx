@@ -43,7 +43,7 @@ export default function DownloadRequestPage() {
 
   if (success) {
     return (
-      <div className="container mx-auto px-4 py-12 max-w-lg text-center">
+      <div className="container mx-auto px-4 pt-32 pb-16 max-w-lg text-center">
         <div className="inline-flex items-center justify-center w-16 h-16 bg-green-500/20 rounded-full mb-6">
           <svg
             className="w-8 h-8 text-green-500"
@@ -73,7 +73,7 @@ export default function DownloadRequestPage() {
   }
 
   return (
-    <div className="container mx-auto px-4 py-12 max-w-lg">
+    <div className="container mx-auto px-4 pt-32 pb-16 max-w-lg">
       <Card>
         <CardHeader className="text-center">
           <CardTitle>Request Download Link</CardTitle>

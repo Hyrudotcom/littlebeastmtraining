@@ -4,28 +4,28 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --radius: 0.625rem;
+  --radius: 0rem;
   /* Dark theme as default */
   --background: #0a0a0a;
-  --foreground: #ededed;
-  --card: #141414;
+  --foreground: #f4f4f3;
+  --card: #0f0f0f;
   --card-foreground: #ededed;
   --popover: #141414;
   --popover-foreground: #ededed;
-  --primary: #ff6b35;
+  --primary: #ff4f00;
   --primary-foreground: #ffffff;
   --secondary: #1a1a1a;
   --secondary-foreground: #ededed;
   --muted: #1a1a1a;
-  --muted-foreground: #888888;
-  --accent: #ff6b35;
+  --muted-foreground: #8c8c8c;
+  --accent: #ff4f00;
   --accent-foreground: #ffffff;
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
-  --border: #2a2a2a;
+  --border: #262626;
   --input: #2a2a2a;
-  --ring: #ff6b35;
-  --chart-1: #ff6b35;
+  --ring: #ff4f00;
+  --chart-1: #ff4f00;
   --chart-2: #22c55e;
   --chart-3: #3b82f6;
   --chart-4: #a855f7;
@@ -58,6 +58,12 @@
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
   --font-sans: var(--font-geist-sans);
+  --font-display: var(--font-anton);
+  --animate-marquee: marquee 40s linear infinite;
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
   --font-mono: var(--font-geist-mono);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -95,5 +101,65 @@ body {
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+/* ---------- LBM design layer ----------
+   Swiss principles on a black field: one accent (International Orange #FF4F00),
+   condensed sans display, hairline rules, a visible 12-column grid, no radius,
+   no shadows, no grain. Numerals are used as composition. */
+
+html {
+  scroll-behavior: smooth;
+}
+
+.font-display {
+  font-family: var(--font-anton), "Helvetica Neue", Arial, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  line-height: 0.9;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Outline numerals used as folio markers */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(244, 244, 243, 0.28);
+}
+.text-outline-accent {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--primary);
+}
+
+/* Section folio label: "01 — Membership" */
+.folio {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.folio > b {
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
   }
 }
